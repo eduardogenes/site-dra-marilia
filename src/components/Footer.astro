@@ -1,0 +1,124 @@
+---
+import { Image } from 'astro:assets';
+import { site, whatsappUrl, navLinks } from '../data/site';
+import logo from '../assets/logo-mf-alpha.png';
+
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container rodape__inner">
+    <div class="rodape__brand">
+      <Image class="rodape__logo" src={logo} alt={`${site.nome} — ${site.area}`} widths={[200, 320]} sizes="180px" loading="lazy" />
+      <p class="rodape__tag">
+        Medicina para o corpo inteiro — e para os anos que vêm.
+      </p>
+    </div>
+
+    <nav class="rodape__nav" aria-label="Rodapé">
+      <p class="rodape__titulo">Navegar</p>
+      <ul>
+        {navLinks.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="rodape__contato">
+      <p class="rodape__titulo">Contato</p>
+      <ul>
+        <li><a href={whatsappUrl} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li class="rodape__local">{site.cidade}</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container rodape__base">
+    <p>© {ano} {site.nome} · <span class="num">{site.crm}</span></p>
+    <p class="rodape__aviso">
+      Este site tem caráter informativo e não substitui uma consulta médica.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    background: var(--espresso);
+    color: var(--on-wine-muted);
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
+  }
+  .rodape__inner {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 48rem) {
+    .rodape__inner {
+      grid-template-columns: 1.6fr 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .rodape__logo {
+    width: clamp(8.5rem, 20vw, 11rem);
+    height: auto;
+    /* logo é cinza-escuro: inverte p/ clarear sobre o fundo profundo */
+    filter: invert(0.92) brightness(1.05);
+    opacity: 0.92;
+  }
+  .rodape__tag {
+    margin-top: 1.25rem;
+    max-width: 28ch;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    color: var(--on-wine-soft);
+  }
+
+  .rodape__titulo {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.1rem;
+  }
+  .rodape__nav ul,
+  .rodape__contato ul {
+    display: grid;
+    gap: 0.7rem;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+  }
+  .rodape__nav a,
+  .rodape__contato a {
+    color: var(--on-wine-muted);
+    transition: color var(--dur-1) var(--ease-out-quart);
+    border-bottom: 1px solid transparent;
+  }
+  .rodape__nav a:hover,
+  .rodape__contato a:hover {
+    color: var(--gold);
+    border-bottom-color: color-mix(in oklab, var(--gold) 60%, transparent);
+  }
+  .rodape__local {
+    color: var(--on-wine-muted);
+    opacity: 0.7;
+  }
+
+  .rodape__base {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid color-mix(in oklab, var(--gold) 18%, transparent);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    color: var(--on-wine-muted);
+  }
+  .rodape__aviso {
+    max-width: 46ch;
+  }
+</style>

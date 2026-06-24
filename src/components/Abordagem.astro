@@ -1,0 +1,158 @@
+---
+const passos = [
+  {
+    n: '01',
+    titulo: 'Escutar a história inteira',
+    texto:
+      'Rotina, sono, alimentação, estresse, histórico de saúde. O que os exames não contam, a conversa conta.',
+  },
+  {
+    n: '02',
+    titulo: 'Medir com método',
+    texto:
+      'Exames laboratoriais, marcadores metabólicos e composição corporal. Dados concretos no lugar do achismo.',
+  },
+  {
+    n: '03',
+    titulo: 'Interpretar no seu contexto',
+    texto:
+      'O mesmo número significa coisas diferentes em pessoas diferentes. Eu leio cada exame à luz da sua vida.',
+  },
+  {
+    n: '04',
+    titulo: 'Construir um plano que cabe em você',
+    texto:
+      'Alimentação, movimento e sono ajustados ao que é possível na sua rotina — e revisados ao longo do tempo.',
+  },
+];
+---
+
+<section class="abordagem section" id="abordagem">
+  <div class="container">
+    <header class="abordagem__head">
+      <div class="abordagem__heademph">
+        <span class="abordagem__index">A medicina que pratico</span>
+        <hr class="gold-rule abordagem__rule" data-reveal="mask" />
+      </div>
+      <h2 class="abordagem__title" data-reveal>Antes de tratar,<br /> eu <em class="voice">entendo</em>.</h2>
+      <p class="abordagem__lead measure" data-reveal="fade">
+        Não trato sintomas isolados nem sigo a dieta da vez. Olho para o corpo
+        como um sistema — e para a pessoa que vive nele. O plano nasce dos seus
+        dados e da sua rotina, não de um protocolo genérico.
+      </p>
+    </header>
+
+    <ol class="metodo">
+      {
+        passos.map((p, i) => (
+          <li class="passo" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+            <span class="passo__num" aria-hidden="true">{p.n}</span>
+            <div class="passo__body">
+              <h3 class="passo__titulo">{p.titulo}</h3>
+              <p class="passo__texto">{p.texto}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .abordagem {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+
+  .abordagem__head {
+    margin-bottom: clamp(3rem, 6vw, 5.5rem);
+  }
+  .abordagem__heademph {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  }
+  .abordagem__index {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    white-space: nowrap;
+  }
+  .abordagem__rule {
+    flex: 1;
+    max-width: 22rem;
+  }
+  .abordagem__title {
+    font-size: var(--fs-h1);
+    color: var(--ink);
+  }
+  .abordagem__title em {
+    color: var(--wine);
+  }
+  .abordagem__lead {
+    margin-top: var(--space-md);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .metodo {
+    display: grid;
+  }
+  .passo {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    align-items: center;
+    padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+    border-top: 1px solid var(--ivory-line);
+  }
+  .passo:last-child {
+    border-bottom: 1px solid var(--ivory-line);
+  }
+
+  /* numeral ornamental — o motivo ousado da seção (cor sólida, sem gradiente) */
+  .passo__num {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: var(--fs-numeral);
+    line-height: 0.8;
+    letter-spacing: -0.02em;
+    color: var(--gold-deep);
+    font-feature-settings: 'tnum';
+    transition:
+      transform var(--dur-3) var(--ease-out-expo),
+      color var(--dur-2) var(--ease-out-quart);
+    min-width: clamp(3rem, 9vw, 6rem);
+  }
+  .passo__titulo {
+    font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+    font-weight: 500;
+    color: var(--ink-soft);
+  }
+  .passo__texto {
+    margin-top: 0.5rem;
+    max-width: 52ch;
+    color: var(--muted);
+  }
+
+  @media (min-width: 48rem) {
+    .passo__body {
+      display: grid;
+      grid-template-columns: minmax(0, 20rem) 1fr;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: baseline;
+    }
+    .passo__texto {
+      margin-top: 0;
+    }
+    .passo:hover .passo__num {
+      transform: translateY(-4px);
+    }
+  }
+</style>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" rx="7" fill="oklch(0.300 0.055 193)" />
+  <path d="M9 23V9.6h.2l4.1 8.9h.3l4-8.9h.2V23"
+        fill="none" stroke="oklch(0.965 0.010 192)" stroke-width="1.7"
+        stroke-linejoin="round" stroke-linecap="round" />
+  <path d="M19.5 9.6V23M19.5 12.8h4.4M19.5 16.4h3.4"
+        fill="none" stroke="oklch(0.820 0.110 76)" stroke-width="1.7"
+        stroke-linecap="round" />
+</svg>

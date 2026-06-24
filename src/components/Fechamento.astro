@@ -1,0 +1,148 @@
+---
+import { site, whatsappUrl } from '../data/site';
+---
+
+<section class="fim">
+  <div class="fim__atmos" aria-hidden="true">
+    <div class="fim__glow" data-parallax="0.1"></div>
+    <svg class="fim__engrave" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {
+        Array.from({ length: 8 }).map((_, i) => (
+          <circle cx="300" cy="300" r={60 + i * 64} fill="none" stroke="currentColor" stroke-width="1" />
+        ))
+      }
+    </svg>
+  </div>
+
+  <div class="container fim__inner">
+    <span class="fim__kicker" data-reveal="fade">O melhor momento é agora</span>
+    <h2 class="fim__title" data-reveal>
+      Vamos cuidar do<br /> seu <em class="voice">depois</em>.
+    </h2>
+    <p class="fim__sub measure" data-reveal="fade">
+      Com método e sem pressa, construímos juntos os seus próximos anos de saúde.
+    </p>
+
+    <div class="fim__actions" data-reveal="fade">
+      <a class="cta cta--solid" href={whatsappUrl} target="_blank" rel="noopener">
+        Conversar no WhatsApp
+      </a>
+    </div>
+
+    <div class="fim__sig" data-reveal="fade">
+      <span class="fim__rule" aria-hidden="true"></span>
+      <p class="fim__assina">Marília Façanha</p>
+      <p class="fim__cargo">Médica · <span class="num">{site.crm}</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fim {
+    position: relative;
+    background: var(--ivory-2);
+    color: var(--ink);
+    padding-block: clamp(5.5rem, 12vw, 10rem);
+    overflow: hidden;
+    isolation: isolate;
+    text-align: center;
+  }
+  .fim__atmos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    color: var(--gold-deep);
+  }
+  .fim__glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      55% 55% at 50% 6%,
+      oklch(0.8 0.115 84 / 0.12),
+      transparent 65%
+    );
+  }
+  .fim__engrave {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(56rem, 120vw);
+    height: min(56rem, 120vw);
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+    animation: fim-rot 150s linear infinite;
+  }
+  @keyframes fim-rot {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  .fim__inner {
+    display: grid;
+    justify-items: center;
+  }
+  .fim__kicker {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: clamp(1.2rem, 2.5vw, 1.8rem);
+  }
+  .fim__title {
+    color: var(--ink);
+    font-weight: 500;
+    font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.022em;
+    max-width: 16ch;
+  }
+  .fim__title em {
+    color: var(--wine);
+  }
+  .fim__sub {
+    margin-top: var(--space-md);
+    font-size: var(--fs-lead);
+    color: var(--muted);
+  }
+  .fim__actions {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+  }
+  .fim__actions .cta {
+    --pad-y: 0.95rem;
+    --pad-x: 1.7rem;
+    font-size: 1rem;
+  }
+
+  .fim__sig {
+    margin-top: clamp(2.75rem, 5vw, 4rem);
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+  }
+  .fim__rule {
+    width: 2.6rem;
+    height: 2px;
+    background: var(--gold-foil);
+    margin-bottom: 1rem;
+  }
+  .fim__assina {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.9rem;
+    color: var(--wine);
+  }
+  .fim__cargo {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+</style>

@@ -1,0 +1,197 @@
+---
+const temas = [
+  {
+    termo: 'Saúde metabólica',
+    micro: 'glicemia · insulina · lipídios',
+    texto:
+      'A base de quase tudo o que você sente no dia a dia. Resistência à insulina e perfil lipídico contam mais sobre o seu futuro do que o número da balança.',
+  },
+  {
+    termo: 'Composição corporal',
+    micro: 'massa magra · gordura visceral',
+    texto:
+      'Peso é só uma parte da história. O que importa é quanto é músculo, quanto é gordura — e onde ela está.',
+  },
+  {
+    termo: 'Sono e energia',
+    micro: 'ritmo · recuperação',
+    texto:
+      'Por que você acorda cansado. Dormir melhor reorganiza metabolismo, humor e foco antes de qualquer suplemento.',
+  },
+  {
+    termo: 'Alimentação com critério',
+    micro: 'comida de verdade',
+    texto:
+      'Um plano alimentar ajustado a você, à sua rotina e ao seu prazer. Sem dieta da moda e sem terrorismo nutricional.',
+  },
+  {
+    termo: 'Exames e prevenção',
+    micro: 'rastreio · acompanhamento',
+    texto:
+      'Enxergar cedo o que importa. Prevenir é mais barato — e bem mais gentil — do que remediar lá na frente.',
+  },
+  {
+    termo: 'Longevidade',
+    micro: 'anos com vitalidade',
+    texto:
+      'Não é viver mais por viver. É chegar lá com autonomia, lucidez e energia para fazer o que você ama.',
+  },
+];
+---
+
+<section class="territorio section" id="cuidado">
+  <div class="territorio__atmos" aria-hidden="true"></div>
+  <div class="container territorio__grid">
+    <header class="territorio__head">
+      <h2 data-reveal>O que eu<br /> acompanho</h2>
+      <p class="territorio__lead" data-reveal="fade">
+        Um território de cuidado, não uma lista de serviços. Tudo conversa entre
+        si — porque no corpo nada acontece isolado.
+      </p>
+      <span class="territorio__count" aria-hidden="true">
+        <span class="num">06</span> frentes
+      </span>
+    </header>
+
+    <dl class="indice">
+      {
+        temas.map((t, i) => (
+          <div class="tema" data-reveal="right" style={`--reveal-delay:${i * 70}ms`}>
+            <dt class="tema__termo">
+              <span class="tema__tick" aria-hidden="true" />
+              {t.termo}
+            </dt>
+            <dd class="tema__corpo">
+              <span class="tema__micro">{t.micro}</span>
+              <p class="tema__texto">{t.texto}</p>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .territorio {
+    position: relative;
+    background: var(--ivory-2);
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .territorio__atmos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      50% 45% at 92% 2%,
+      oklch(0.8 0.115 84 / 0.1),
+      transparent 70%
+    );
+  }
+
+  .territorio__grid {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  @media (min-width: 60rem) {
+    .territorio__grid {
+      grid-template-columns: 0.62fr 1fr;
+      align-items: start;
+    }
+    .territorio__head {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  .territorio__head h2 {
+    color: var(--ink);
+  }
+  .territorio__lead {
+    margin-top: var(--space-md);
+    max-width: 30ch;
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .territorio__count {
+    display: inline-block;
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .territorio__count .num {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    margin-right: 0.3rem;
+  }
+
+  .indice {
+    margin: 0;
+  }
+  .tema {
+    display: grid;
+    gap: 0.5rem 0;
+    padding-block: clamp(1.5rem, 3vw, 2.3rem);
+    border-top: 1px solid var(--ivory-line);
+    transition: transform var(--dur-2) var(--ease-out-expo);
+  }
+  .tema:last-child {
+    border-bottom: 1px solid var(--ivory-line);
+  }
+
+  .tema__termo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--ink-soft);
+  }
+  .tema__tick {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--gold-deep);
+    flex: none;
+    transition: transform var(--dur-2) var(--ease-out-expo);
+  }
+  .tema__micro {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+    margin-bottom: 0.5rem;
+  }
+  .tema__texto {
+    margin: 0;
+    max-width: 54ch;
+    color: var(--muted);
+  }
+
+  @media (min-width: 44rem) {
+    .tema {
+      grid-template-columns: minmax(13rem, 0.8fr) 1.5fr;
+      gap: 0 clamp(1.5rem, 4vw, 3rem);
+      align-items: baseline;
+    }
+    .tema:hover {
+      transform: translateX(0.6rem);
+    }
+    .tema:hover .tema__tick {
+      transform: scale(1.5);
+    }
+  }
+</style>

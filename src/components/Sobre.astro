@@ -1,0 +1,182 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import retrato from '../assets/portraits/confiante.png';
+import logo from '../assets/logo-mf-alpha.png';
+
+const credenciais = [
+  { rotulo: 'Registro', valor: `Médica · ${site.crm}` },
+  { rotulo: 'Formação', valor: site.formacao },
+  { rotulo: 'Atuação', valor: site.area },
+  { rotulo: 'Atendimento', valor: `${site.cidade} · e online` },
+];
+---
+
+<section class="sobre section" id="sobre">
+  <div class="container sobre__grid">
+    <figure class="sobre__figure" data-reveal="left">
+      <div class="sobre__plate portrait-plate">
+        <Image
+          src={retrato}
+          alt="Dra. Marília Façanha, médica"
+          widths={[400, 600, 820]}
+          sizes="(min-width: 60rem) 42vw, 88vw"
+          loading="lazy"
+          data-parallax="0.04"
+        />
+      </div>
+      <figcaption class="sobre__sig">
+        <Image src={logo} alt="" widths={[180, 280]} sizes="130px" loading="lazy" />
+      </figcaption>
+    </figure>
+
+    <div class="sobre__body">
+      <h2 data-reveal>Quem vai<br /> cuidar de você</h2>
+
+      <div class="sobre__prose measure" data-reveal="fade">
+        <p>
+          Me formei médica pela Universidade Federal do Ceará e, desde então, me
+          dediquei a uma medicina que olha o tempo inteiro — não apenas a queixa
+          de hoje.
+        </p>
+        <p>
+          Atendo na área de <strong>Nutrologia e Longevidade</strong>: saúde
+          metabólica, composição corporal, sono, alimentação e prevenção, sempre
+          com acompanhamento individualizado.
+        </p>
+        <p class="sobre__voice voice">
+          Cuidar bem é entender antes de prescrever — e caminhar junto depois.
+        </p>
+      </div>
+
+      <dl class="cred" data-reveal="fade">
+        {
+          credenciais.map((c) => (
+            <div class="cred__row">
+              <dt class="cred__rotulo">{c.rotulo}</dt>
+              <dd class="cred__valor">{c.valor}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+  .sobre__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5.5rem);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .sobre__grid {
+      grid-template-columns: 0.86fr 1fr;
+    }
+  }
+
+  .sobre__figure {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    max-width: 27rem;
+    justify-self: center;
+  }
+  .sobre__figure::before {
+    content: '';
+    position: absolute;
+    inset: -1.4rem 1.4rem 1.4rem -1.4rem;
+    border: 1px solid var(--gold-deep);
+    border-radius: var(--radius-lg);
+    opacity: 0.6;
+    z-index: -1;
+  }
+  .sobre__plate {
+    --plate-pos: 50% 12%;
+    --plate-shadow-o: 0.32;
+    --plate-light-o: 0.3;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in oklab, var(--gold-deep) 50%, transparent);
+    box-shadow: var(--shadow-2);
+  }
+  .sobre__plate::after {
+    border-radius: inherit;
+  }
+  .sobre__sig {
+    position: absolute;
+    right: -0.6rem;
+    bottom: -1.6rem;
+    width: clamp(7rem, 14vw, 9rem);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+    background: var(--ivory);
+    border: 1px solid var(--gold-deep);
+    border-radius: 50%;
+    box-shadow: var(--shadow-1);
+  }
+  .sobre__sig :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  .sobre__prose {
+    margin-top: var(--space-md);
+    display: grid;
+    gap: 1rem;
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .sobre__prose strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .sobre__voice {
+    margin-top: 1.1rem;
+    padding-top: 1.2rem;
+    color: var(--ink-soft);
+    font-size: 1.3rem;
+    line-height: 1.4;
+  }
+  .sobre__voice::before {
+    content: '';
+    display: block;
+    width: 2.4rem;
+    height: 2px;
+    margin-bottom: 1rem;
+    background: var(--gold-foil);
+  }
+
+  .cred {
+    margin-top: clamp(2rem, 4vw, 2.75rem);
+    border-top: 1px solid var(--ivory-line);
+  }
+  .cred__row {
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.4fr) 1fr;
+    gap: 1rem 2rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--ivory-line);
+    align-items: baseline;
+  }
+  .cred__rotulo {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .cred__valor {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+  }
+</style>

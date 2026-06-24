@@ -1,0 +1,191 @@
+---
+import { Image } from 'astro:assets';
+import { site, whatsappUrl } from '../data/site';
+import retrato from '../assets/portraits/caloroso.png';
+
+const canais = [
+  { rotulo: 'Instagram', valor: '@dramariliafacanha', href: site.instagram },
+  { rotulo: 'E-mail', valor: site.email, href: `mailto:${site.email}` },
+  { rotulo: 'Atendimento', valor: `${site.cidade} · e online`, href: null },
+];
+---
+
+<section class="contato section" id="contato">
+  <div class="contato__atmos" aria-hidden="true"></div>
+  <div class="container contato__grid">
+    <div class="contato__body">
+      <h2 data-reveal>Quando você<br /> quiser começar</h2>
+      <p class="contato__lead measure" data-reveal="fade">
+        O primeiro passo é simples: uma conversa. Me conte o que te trouxe até
+        aqui e a gente vê, com calma, o melhor caminho. Sem fórmula pronta, sem
+        pressa.
+      </p>
+
+      <div class="contato__actions" data-reveal="fade">
+        <a class="cta cta--solid" href={whatsappUrl} target="_blank" rel="noopener">
+          Conversar no WhatsApp
+        </a>
+        <span class="contato__nota">Costumo responder em até 1 dia útil.</span>
+      </div>
+
+      <dl class="canais" data-reveal="fade">
+        {
+          canais.map((c) => (
+            <div class="canal">
+              <dt class="canal__rotulo">{c.rotulo}</dt>
+              <dd class="canal__valor">
+                {c.href ? (
+                  <a href={c.href} target="_blank" rel="noopener">
+                    {c.valor}
+                  </a>
+                ) : (
+                  c.valor
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+
+    <figure class="contato__figure" data-reveal="right">
+      <div class="contato__plate portrait-plate">
+        <Image
+          src={retrato}
+          alt="Dra. Marília Façanha"
+          widths={[400, 600, 780]}
+          sizes="(min-width: 60rem) 36vw, 86vw"
+          loading="lazy"
+          data-parallax="0.04"
+        />
+      </div>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .contato {
+    position: relative;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .contato__atmos {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      45% 55% at 8% 4%,
+      oklch(0.8 0.115 84 / 0.1),
+      transparent 70%
+    );
+  }
+
+  .contato__grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .contato__grid {
+      grid-template-columns: 1fr 0.7fr;
+    }
+  }
+
+  .contato__body h2 {
+    color: var(--ink);
+  }
+  .contato__lead {
+    margin-top: var(--space-md);
+    font-size: var(--fs-lead);
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  .contato__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+  .contato__actions .cta {
+    --pad-y: 0.95rem;
+    --pad-x: 1.7rem;
+    font-size: 1rem;
+  }
+  .contato__nota {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .canais {
+    display: grid;
+    gap: 0;
+    margin-top: clamp(2.25rem, 4.5vw, 3rem);
+    border-top: 1px solid var(--ivory-line);
+    max-width: 34rem;
+  }
+  .canal {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, 0.4fr) 1fr;
+    gap: 1rem 2rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--ivory-line);
+    align-items: baseline;
+  }
+  .canal__rotulo {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  .canal__valor {
+    margin: 0;
+    min-width: 0;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    overflow-wrap: anywhere;
+  }
+  .canal__valor a {
+    transition: color var(--dur-1) var(--ease-out-quart);
+    border-bottom: 1px solid transparent;
+  }
+  .canal__valor a:hover {
+    color: var(--wine);
+    border-bottom-color: currentColor;
+  }
+
+  .contato__figure {
+    margin: 0;
+    position: relative;
+    width: 100%;
+    max-width: 25rem;
+    justify-self: center;
+  }
+  .contato__figure::before {
+    content: '';
+    position: absolute;
+    inset: 1.3rem -1.3rem -1.3rem 1.3rem;
+    border: 1px solid var(--gold-deep);
+    border-radius: var(--radius-lg);
+    opacity: 0.6;
+    z-index: -1;
+  }
+  .contato__plate {
+    --plate-pos: 50% 16%;
+    --plate-shadow-o: 0.34;
+    --plate-light-o: 0.3;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in oklab, var(--gold-deep) 55%, transparent);
+    box-shadow: var(--shadow-2);
+  }
+  .contato__plate::after {
+    border-radius: inherit;
+  }
+</style>

@@ -1,0 +1,119 @@
+/* ============================================================
+   BORDÔ & OURO — sistema de design da Dra. Marília Façanha
+   Maximalismo refinado com gravidade médica. Oxblood domina as
+   superfícies (~60%), ouro/latão é a voz do acento, marfim é o
+   alívio. Cor em OKLCH. Tipografia expressiva: Bodoni (display) +
+   Spectral (leitura) + Hanken (medida clínica).
+   ============================================================ */
+
+:root {
+  /* ---- Superfícies: vinho (dominante) ---- */
+  --wine: oklch(0.345 0.105 22);          /* oxblood — detalhe: CTAs, ênfases */
+  --wine-deep: oklch(0.262 0.086 23);     /* hover do CTA, base da placa de foto */
+  --wine-deeper: oklch(0.188 0.062 24);   /* texto sobre fundo ouro, ::selection */
+
+  /* ---- Superfícies: marfim (alívio) ---- */
+  --ivory: oklch(0.962 0.014 84);         /* bg claro quente — BASE de toda a página */
+  --ivory-2: oklch(0.938 0.017 82);       /* painel marfim — ritmo sutil entre seções */
+  --ivory-line: oklch(0.860 0.028 78);
+  --espresso: oklch(0.205 0.030 38);      /* âncora escura quente do rodapé (não-bordô) */
+
+  /* ---- Tinta (sobre marfim) ---- */
+  --ink: oklch(0.255 0.050 30);           /* corpo (~9:1 sobre marfim) */
+  --ink-soft: oklch(0.330 0.052 28);      /* títulos */
+  --muted: oklch(0.455 0.042 32);         /* secundário (≥4.5:1) */
+
+  /* ---- Texto sobre vinho ---- */
+  --on-wine: oklch(0.952 0.016 84);       /* marfim sobre vinho */
+  --on-wine-soft: oklch(0.882 0.022 80);
+  --on-wine-muted: oklch(0.745 0.034 68); /* ≥4.5 sobre vinho */
+
+  /* ---- Ouro (acento — a voz) ---- */
+  --gold: oklch(0.800 0.118 84);          /* brilha sobre escuro */
+  --gold-bright: oklch(0.872 0.120 88);
+  --gold-deep: oklch(0.550 0.110 64);     /* grafismos/numerais grandes sobre marfim (≥3:1) */
+  --gold-ink: oklch(0.435 0.088 56);      /* texto pequeno sobre marfim (≥4.5:1) */
+  /* folha de ouro (gradiente — só ornamento, nunca em texto) */
+  --gold-foil: linear-gradient(
+    100deg,
+    oklch(0.62 0.10 62) 0%,
+    oklch(0.86 0.12 88) 38%,
+    oklch(0.72 0.12 74) 62%,
+    oklch(0.90 0.10 92) 100%
+  );
+
+  /* ---- Tipografia ---- */
+  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
+  --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* escala expressiva — saltos dramáticos. Teto de heading display ≤ 6rem. */
+  --fs-xs: clamp(0.78rem, 0.755rem + 0.12vw, 0.86rem);
+  --fs-sm: clamp(0.9rem, 0.87rem + 0.16vw, 1rem);
+  --fs-base: clamp(1.06rem, 1.02rem + 0.22vw, 1.2rem);
+  --fs-lead: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
+  --fs-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
+  --fs-h2: clamp(2.1rem, 1.5rem + 2.8vw, 3.6rem);
+  --fs-h1: clamp(2.6rem, 1.8rem + 3.7vw, 4.6rem);
+  --fs-display: clamp(3rem, 1.5rem + 6.6vw, 6rem);
+  --fs-numeral: clamp(3.5rem, 2rem + 7vw, 7.5rem);  /* numeral ornamental */
+
+  --lh-tight: 0.98;
+  --lh-snug: 1.08;
+  --lh-body: 1.62;
+  --measure: 62ch;
+  --measure-narrow: 50ch;
+
+  /* ---- Espaço ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.25rem;
+  --space-xl: 3.5rem;
+  --space-2xl: clamp(4rem, 7vw, 7rem);
+  --space-3xl: clamp(6rem, 12vw, 11rem);
+  --section-y: clamp(5rem, 10vw, 10rem);
+
+  /* ---- Layout ---- */
+  --container: 78rem;
+  --container-text: 46rem;
+  --gutter: clamp(1.25rem, 5vw, 4.5rem);
+
+  /* ---- Forma ---- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  /* ---- Profundidade / textura ---- */
+  /* grão de filme (turbulência SVG) — camada de riqueza */
+  --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  --shadow-1: 0 1px 2px oklch(0.18 0.06 24 / 0.16),
+              0 2px 8px oklch(0.18 0.06 24 / 0.12);
+  --shadow-2: 0 8px 24px oklch(0.16 0.06 24 / 0.22),
+              0 24px 60px oklch(0.14 0.05 24 / 0.28);
+
+  /* ---- Z-index semântico ---- */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-backdrop: 1200;
+  --z-modal: 1300;
+  --z-toast: 1400;
+  --z-tooltip: 1500;
+
+  /* ---- Movimento ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-1: 180ms;
+  --dur-2: 340ms;
+  --dur-3: 600ms;
+  --dur-4: 1000ms;
+  --dur-5: 1500ms;
+}
