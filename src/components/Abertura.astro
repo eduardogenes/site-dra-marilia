@@ -5,68 +5,44 @@ import principal from '../assets/portraits/principal.png';
 ---
 
 <section class="hero" id="topo">
-  <div class="hero__atmos" aria-hidden="true">
-    <div class="hero__glow hero__glow--gold" data-parallax="0.1"></div>
-    <div class="hero__glow hero__glow--wine" data-parallax="-0.06"></div>
+  <div class="hero__media" data-hero-media aria-hidden="true">
+    <Image
+      src={principal}
+      alt=""
+      widths={[720, 1080, 1600, 2000]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="hero__veil"></div>
   </div>
-
-  <span class="hero__edge" aria-hidden="true">Nutrologia &amp; Longevidade</span>
 
   <div class="hero__inner container">
-    <div class="hero__lede">
-      <div class="hero__brandmark">
-        <p class="hero__signature" lang="pt-BR">
-          <span class="hero__sig-gleam" aria-hidden="true">Marília Façanha</span>
-          Marília Façanha
-        </p>
-        <p class="hero__credential">
-          <span class="hero__credential-line" aria-hidden="true"></span>
-          Médica · <span class="num">CRM-CE 19.374</span>
-        </p>
-      </div>
+    <p class="hero__caption" data-load>
+      Nutrologia &amp; Longevidade
+      <span>com a Dra. Marília Façanha</span>
+    </p>
 
-      <h1 class="hero__title">
-        <span class="hero__line" data-load>Saúde que se constrói</span>
-        <span class="hero__line" data-load><em>com&nbsp;o&nbsp;tempo</em></span>
-        <span class="hero__line" data-load>— não contra ele.</span>
-      </h1>
+    <h1 class="hero__title colossal">
+      <span class="hero__w hero__w--a" data-load>Saúde que se constrói</span>
+      <span class="hero__w hero__w--b" data-load><em>com o tempo</em></span>
+      <span class="hero__w hero__w--c" data-load>— não contra ele.</span>
+    </h1>
 
-      <p class="hero__sub measure" data-load>
-        Acompanho quem quer entender o próprio corpo por inteiro — metabolismo,
-        sono, exames, composição corporal — e transformar esse entendimento em
-        mais anos vividos com energia.
-      </p>
-
-      <div class="hero__actions" data-load>
-        <a class="cta cta--solid" href={whatsappUrl} target="_blank" rel="noopener">
-          Conversar no WhatsApp
-        </a>
-        <a class="hero__more" href="#abordagem">
-          Como eu trabalho <span aria-hidden="true">↓</span>
-        </a>
-      </div>
-
-      <ul class="hero__facts" data-load>
-        <li>Universidade Federal do Ceará</li>
-        <li>Fortaleza · Ceará · e online</li>
-      </ul>
-    </div>
-
-    <figure class="hero__figure" data-load>
-      <div class="hero__plate portrait-plate">
-        <Image
-          src={principal}
-          alt="Retrato da Dra. Marília Façanha"
-          widths={[440, 680, 920]}
-          sizes="(min-width: 64rem) 40vw, 86vw"
-          loading="eager"
-          fetchpriority="high"
-          data-parallax="0.05"
-        />
-      </div>
-      <figcaption class="hero__caption">Atendimento individualizado</figcaption>
-    </figure>
+    <p class="hero__credential" data-load>
+      <span class="hero__credential-line" aria-hidden="true"></span>
+      Médica · <span class="num">CRM-CE 19.374</span>
+    </p>
   </div>
+
+  <a class="hero__cue" href="#abordagem" aria-label="Rolar para a seção seguinte">
+    <span>Como eu trabalho</span>
+    <span class="hero__cue-arrow" aria-hidden="true">↓</span>
+  </a>
+
+  <a class="hero__floatcta cta cta--coral" href={whatsappUrl} target="_blank" rel="noopener">
+    Conversar <span class="arrow-circ" aria-hidden="true">→</span>
+  </a>
 
   <div data-nav-flip></div>
 </section>
@@ -74,229 +50,144 @@ import principal from '../assets/portraits/principal.png';
 <style>
   .hero {
     position: relative;
-    background: var(--ivory);
-    color: var(--ink);
-    padding-block: clamp(7.5rem, 15vh, 11rem) clamp(3.5rem, 7vw, 6rem);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    color: var(--on-color);
     overflow: hidden;
     isolation: isolate;
+    padding-block: clamp(7rem, 14vh, 10rem) clamp(5rem, 10vh, 7rem);
   }
 
-  /* atmosfera suave (sem drench) */
-  .hero__atmos {
+  /* foto full-bleed que desfoca + esmaece ao rolar (vars via JS no Base) */
+  .hero__media {
     position: absolute;
     inset: 0;
     z-index: -1;
   }
-  .hero__glow {
+  .hero__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
+    transform: scale(var(--hero-scale, 1.02));
+    filter: blur(var(--hero-blur, 0px));
+    opacity: var(--hero-fade, 1);
+    will-change: filter, transform, opacity;
+  }
+  .hero__veil {
     position: absolute;
-    border-radius: 50%;
-    filter: blur(12px);
-  }
-  .hero__glow--gold {
-    top: -16%;
-    right: -6%;
-    width: 56%;
-    height: 78%;
-    background: radial-gradient(
-      closest-side,
-      oklch(0.8 0.115 84 / 0.16),
-      transparent 70%
-    );
-  }
-  .hero__glow--wine {
-    bottom: -28%;
-    left: -16%;
-    width: 64%;
-    height: 78%;
-    background: radial-gradient(
-      closest-side,
-      oklch(0.55 0.13 22 / 0.07),
-      transparent 70%
-    );
-  }
-
-  .hero__edge {
-    position: absolute;
-    top: 50%;
-    right: clamp(0.5rem, 2vw, 1.5rem);
-    transform: translateY(-50%);
-    writing-mode: vertical-rl;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
-    color: var(--gold-ink);
-    z-index: 1;
-  }
-  @media (max-width: 64rem) {
-    .hero__edge {
-      display: none;
-    }
+    inset: 0;
+    background:
+      linear-gradient(
+        to bottom,
+        oklch(0.22 0.02 60 / 0.46) 0%,
+        oklch(0.22 0.02 60 / 0.12) 32%,
+        oklch(0.22 0.02 60 / 0.2) 64%,
+        oklch(0.2 0.02 60 / 0.55) 100%
+      ),
+      radial-gradient(
+        70% 60% at 28% 70%,
+        oklch(0.2 0.02 60 / 0.35),
+        transparent 70%
+      );
   }
 
   .hero__inner {
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
-    align-items: center;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(1.4rem, 3vw, 2.4rem);
   }
-  @media (min-width: 64rem) {
-    .hero__inner {
-      grid-template-columns: 1.08fr 0.74fr;
+
+  .hero__caption {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    line-height: 1.7;
+    color: var(--on-color);
+  }
+  .hero__caption span {
+    display: block;
+    opacity: 0.82;
+    letter-spacing: 0.14em;
+  }
+
+  /* manifesto colossal espalhado (editorial, assimétrico) */
+  .hero__title {
+    --colossal-ink: var(--on-color);
+    /* menor que o colossal "cheio": 3 linhas precisam caber numa dobra */
+    font-size: clamp(2.5rem, 1rem + 6.1vw, 6.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.06em;
+    text-shadow: 0 1px 30px oklch(0.2 0.02 60 / 0.35);
+  }
+  .hero__w {
+    display: block;
+  }
+  .hero__w--b {
+    color: var(--on-color-soft);
+    align-self: flex-start;
+    padding-left: 0.05em;
+  }
+  .hero__w--c {
+    color: var(--accent-on-color);
+  }
+  @media (min-width: 48rem) {
+    .hero__w--b {
+      align-self: center;
+    }
+    .hero__w--c {
+      align-self: flex-end;
+      text-align: right;
     }
   }
 
-  .hero__brandmark {
-    margin-bottom: clamp(1.5rem, 3vw, 2.4rem);
-  }
-  .hero__signature {
-    position: relative;
-    display: inline-block;
-    font-family: 'Allura', cursive;
-    font-weight: 400;
-    font-size: clamp(2.9rem, 1.7rem + 4.3vw, 4.7rem);
-    line-height: 0.9;
-    color: var(--gold-deep);
-    /* write-on: a assinatura se traça da esquerda para a direita */
-    clip-path: inset(-14% 0% -18% 0%);
-    animation: sign 1.9s var(--ease-out-quart) 0.35s both;
-  }
-  /* glint de ouro metálico (cópia clara, mascarada por uma faixa que varre) */
-  .hero__sig-gleam {
-    position: absolute;
-    inset: 0;
-    color: var(--gold-bright);
-    -webkit-mask-image: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%);
-    mask-image: linear-gradient(105deg, transparent 43%, #000 50%, transparent 57%);
-    -webkit-mask-size: 250% 100%;
-    mask-size: 250% 100%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    animation: sig-gleam 7s ease-in-out 2.8s infinite;
-    pointer-events: none;
-  }
-  @keyframes sig-gleam {
-    0% {
-      -webkit-mask-position: -60% 0;
-      mask-position: -60% 0;
-    }
-    26%,
-    100% {
-      -webkit-mask-position: 150% 0;
-      mask-position: 150% 0;
-    }
-  }
-  .hero__signature::after {
-    content: '';
-    position: absolute;
-    top: 54%;
-    left: 0;
-    width: 0.4em;
-    height: 0.4em;
-    border-radius: 50%;
-    background: radial-gradient(circle, var(--gold-bright), transparent 62%);
-    transform: translate(-50%, -50%);
-    animation: nib 1.9s var(--ease-out-quart) 0.35s both;
-    pointer-events: none;
-  }
-  @keyframes sign {
-    from {
-      clip-path: inset(-14% 100% -18% 0%);
-    }
-    to {
-      clip-path: inset(-14% 0% -18% 0%);
-    }
-  }
-  @keyframes nib {
-    0% {
-      left: 0;
-      opacity: 0;
-    }
-    8% {
-      opacity: 1;
-    }
-    90% {
-      opacity: 1;
-    }
-    100% {
-      left: 100%;
-      opacity: 0;
-    }
-  }
   .hero__credential {
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    margin-top: 0.55rem;
     font-family: var(--font-sans);
     font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.18em;
     text-transform: uppercase;
-    color: var(--gold-ink);
-    animation: cred-in 0.8s var(--ease-out-quart) 1.45s both;
+    color: var(--on-color);
   }
   .hero__credential-line {
-    width: 1.7rem;
+    width: 1.8rem;
     height: 1px;
-    background: var(--gold-foil);
-  }
-  @keyframes cred-in {
-    from {
-      opacity: 0;
-      transform: translateY(6px);
-    }
+    background: var(--accent);
   }
 
-  .hero__title {
-    font-family: var(--font-display);
-    color: var(--ink);
-    font-weight: 500;
-    font-size: clamp(2.7rem, 1.5rem + 5vw, 5.2rem);
-    line-height: 1;
-    letter-spacing: -0.022em;
-    margin-bottom: clamp(1.6rem, 3vw, 2.4rem);
-  }
-  .hero__line {
-    display: block;
-  }
-  .hero__title em {
-    font-style: italic;
-    color: var(--wine);
-  }
-
-  .hero__sub {
-    font-family: var(--font-serif);
-    font-size: var(--fs-lead);
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: clamp(1rem, 2.5vw, 1.75rem);
-    margin-top: clamp(2.2rem, 4vw, 3rem);
-  }
-  .hero__actions .cta {
-    --pad-y: 0.95rem;
-    --pad-x: 1.7rem;
-    font-size: 1rem;
-  }
-  .hero__more {
+  /* cue de scroll */
+  .hero__cue {
+    position: absolute;
+    left: 50%;
+    bottom: clamp(1.2rem, 3vh, 2.2rem);
+    transform: translateX(-50%);
     display: inline-flex;
+    flex-direction: column;
     align-items: center;
     gap: 0.5rem;
     font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--muted);
-    padding: 0.55rem 0.3rem;
-    margin-left: -0.3rem;
-    transition: color var(--dur-1) var(--ease-out-quart);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--on-color);
+    opacity: 0.86;
+    transition: opacity var(--dur-1) var(--ease-out-quart);
   }
-  .hero__more span {
+  .hero__cue:hover {
+    opacity: 1;
+  }
+  .hero__cue-arrow {
+    font-size: 1.1rem;
     animation: cue-bob 1.9s var(--ease-out-quart) infinite;
   }
   @keyframes cue-bob {
@@ -310,73 +201,23 @@ import principal from '../assets/portraits/principal.png';
       opacity: 1;
     }
   }
-  .hero__more:hover {
-    color: var(--wine);
-  }
 
-  .hero__facts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.4rem;
-    margin-top: clamp(2.4rem, 4vw, 3.4rem);
-    padding-top: clamp(1.4rem, 2.5vw, 1.8rem);
-    border-top: 1px solid var(--ivory-line);
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-    letter-spacing: 0.04em;
-    color: var(--muted);
-  }
-  .hero__facts li {
-    position: relative;
-    padding-right: 1.4rem;
-  }
-  .hero__facts li:not(:last-child)::after {
-    content: '';
+  /* CTA flutuante (canto) — atalho de contato sobre a foto */
+  .hero__floatcta {
     position: absolute;
-    right: 0;
-    top: 0.1em;
-    bottom: 0.1em;
-    width: 1px;
-    background: var(--ivory-line);
+    right: var(--gutter);
+    bottom: clamp(1.2rem, 3vh, 2.2rem);
+    --pad-x: 1.3rem;
   }
-
-  /* retrato emoldurado em ouro */
-  .hero__figure {
-    position: relative;
-    margin: 0;
-    justify-self: center;
-    width: 100%;
-    max-width: 30rem;
-  }
-  .hero__figure::before {
-    content: '';
-    position: absolute;
-    inset: 1.4rem -1.4rem -1.4rem 1.4rem;
-    border: 1px solid var(--gold-deep);
-    border-radius: var(--radius-lg);
-    opacity: 0.6;
-    z-index: -1;
-  }
-  .hero__plate {
-    --plate-pos: 50% 14%;
-    --plate-shadow-o: 0.3;
-    --plate-light-o: 0.3;
-    aspect-ratio: 4 / 5;
-    border-radius: var(--radius-lg);
-    border: 1px solid color-mix(in oklab, var(--gold-deep) 55%, transparent);
-    box-shadow: var(--shadow-2);
-  }
-  .hero__plate::after {
-    border-radius: inherit;
-  }
-  .hero__caption {
-    margin-top: 1.1rem;
-    padding-left: 0.1rem;
-    font-family: var(--font-sans);
-    font-size: 0.72rem;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
-    color: var(--muted);
+  @media (max-width: 48rem) {
+    .hero__floatcta {
+      display: none;
+    }
+    .hero__cue {
+      left: var(--gutter);
+      transform: none;
+      align-items: flex-start;
+    }
   }
 
   /* ---- entrada-assinatura (uma vez, no load) ---- */
@@ -385,30 +226,23 @@ import principal from '../assets/portraits/principal.png';
     animation: rise var(--dur-4) var(--ease-out-expo) both;
     animation-delay: var(--d);
   }
-  .hero__line[data-load] {
-    animation: wipe var(--dur-4) var(--ease-out-expo) both;
+  .hero__w[data-load] {
+    animation: wipe var(--dur-5) var(--ease-soft) both;
   }
-  .hero__line:nth-child(1) {
+  .hero__caption {
     --d: 120ms;
   }
-  .hero__line:nth-child(2) {
+  .hero__w--a {
     --d: 240ms;
   }
-  .hero__line:nth-child(3) {
-    --d: 360ms;
+  .hero__w--b {
+    --d: 420ms;
   }
-  .hero__sub[data-load] {
-    --d: 540ms;
+  .hero__w--c {
+    --d: 600ms;
   }
-  .hero__actions[data-load] {
-    --d: 660ms;
-  }
-  .hero__facts[data-load] {
-    --d: 760ms;
-  }
-  .hero__figure[data-load] {
-    animation: figure var(--dur-5) var(--ease-out-expo) both;
-    --d: 200ms;
+  .hero__credential[data-load] {
+    --d: 820ms;
   }
   @keyframes rise {
     from {
@@ -419,41 +253,22 @@ import principal from '../assets/portraits/principal.png';
   @keyframes wipe {
     from {
       opacity: 0;
-      transform: translateY(0.5em);
+      transform: translateY(0.4em);
       clip-path: inset(0 0 110% 0);
     }
     to {
       opacity: 1;
       transform: none;
-      clip-path: inset(0 0 -10% 0);
-    }
-  }
-  @keyframes figure {
-    from {
-      opacity: 0;
-      transform: translateY(30px) scale(0.96);
-      clip-path: inset(8% 0 0 0);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-      clip-path: inset(0 0 0 0);
+      clip-path: inset(0 0 -20% 0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    [data-load],
-    .hero__signature,
-    .hero__credential {
+    [data-load] {
       animation: none !important;
     }
-    .hero__signature {
-      clip-path: none !important;
-    }
-    .hero__signature::after,
-    .hero__sig-gleam {
-      display: none !important;
+    .hero__cue-arrow {
+      animation: none !important;
     }
   }
 </style>
-

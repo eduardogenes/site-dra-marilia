@@ -3,6 +3,7 @@ import { site, whatsappUrl, navLinks } from '../data/site';
 ---
 
 <header class="nav" data-nav>
+  <div class="nav__scrim" aria-hidden="true"></div>
   <div class="nav__inner container">
     <a class="brand" href="#topo" aria-label={`${site.nome} — início`}>
       <span class="brand__name">Marília Façanha</span>
@@ -14,8 +15,8 @@ import { site, whatsappUrl, navLinks } from '../data/site';
     </nav>
 
     <div class="nav__end">
-      <a class="cta cta--wine-ghost" href={whatsappUrl} target="_blank" rel="noopener">
-        Agendar
+      <a class="cta cta--arrow nav__cta" href={whatsappUrl} target="_blank" rel="noopener">
+        Agendar <span class="arrow-circ" aria-hidden="true">→</span>
       </a>
       <button
         class="nav__toggle"
@@ -34,8 +35,8 @@ import { site, whatsappUrl, navLinks } from '../data/site';
     <nav class="menu__links" aria-label="Navegação">
       {navLinks.map((l) => <a href={l.href} data-menu-link>{l.label}</a>)}
     </nav>
-    <a class="cta cta--solid menu__cta" href={whatsappUrl} target="_blank" rel="noopener">
-      Conversar no WhatsApp
+    <a class="cta cta--coral menu__cta" href={whatsappUrl} target="_blank" rel="noopener">
+      Conversar no WhatsApp <span class="arrow-circ" aria-hidden="true">→</span>
     </a>
     <p class="menu__meta">{site.crm} · {site.cidade}</p>
   </div>
@@ -51,13 +52,27 @@ import { site, whatsappUrl, navLinks } from '../data/site';
       box-shadow var(--dur-2) var(--ease-out-quart),
       border-color var(--dur-2) var(--ease-out-quart);
     border-bottom: 1px solid transparent;
-    color: var(--ink);
+    color: var(--on-color);
+  }
+  /* scrim sutil no topo p/ legibilidade dos rótulos sobre a foto do hero */
+  .nav__scrim {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 7rem;
+    background: linear-gradient(
+      to bottom,
+      oklch(0.2 0.02 60 / 0.42),
+      transparent
+    );
+    pointer-events: none;
+    transition: opacity var(--dur-2) var(--ease-out-quart);
   }
   .nav__inner {
+    position: relative;
     display: flex;
     align-items: center;
     gap: var(--space-md);
-    min-height: 4.4rem;
+    min-height: 4.6rem;
   }
 
   .brand {
@@ -67,31 +82,33 @@ import { site, whatsappUrl, navLinks } from '../data/site';
   }
   .brand__name {
     font-family: var(--font-display);
-    font-size: 1.4rem;
+    font-size: 1.55rem;
     font-weight: 600;
     letter-spacing: -0.01em;
   }
   .brand__role {
     font-family: var(--font-sans);
-    font-size: 0.66rem;
+    font-size: 0.62rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
+    letter-spacing: 0.24em;
     text-transform: uppercase;
-    margin-top: 0.32rem;
-    opacity: 0.74;
+    margin-top: 0.36rem;
+    opacity: 0.82;
   }
 
   .nav__links {
     display: none;
-    gap: clamp(1.1rem, 2.4vw, 2.2rem);
+    gap: clamp(1.1rem, 2.4vw, 2.4rem);
     font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
   .nav__links a {
     position: relative;
     padding-block: 0.4rem;
-    opacity: 0.86;
+    opacity: 0.92;
     transition: opacity var(--dur-1) var(--ease-out-quart);
   }
   .nav__links a::after {
@@ -99,12 +116,12 @@ import { site, whatsappUrl, navLinks } from '../data/site';
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0.1rem;
+    bottom: 0;
     height: 1px;
     background: currentColor;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform var(--dur-2) var(--ease-out-expo);
+    transition: transform var(--dur-2) var(--ease-soft);
   }
   .nav__links a:hover {
     opacity: 1;
@@ -117,6 +134,11 @@ import { site, whatsappUrl, navLinks } from '../data/site';
     display: flex;
     align-items: center;
     gap: var(--space-sm);
+  }
+  .nav__cta {
+    color: inherit;
+    --pad-x: 0.4rem;
+    --pad-y: 0.4rem;
   }
 
   /* hambúrguer */
@@ -132,33 +154,36 @@ import { site, whatsappUrl, navLinks } from '../data/site';
   .nav__toggle span {
     display: block;
     height: 1.5px;
-    width: 1.35rem;
+    width: 1.4rem;
     margin-inline: auto;
     background: currentColor;
     transition: transform var(--dur-2) var(--ease-out-expo), opacity var(--dur-1);
   }
 
-  /* ---- estado: rolou (barra marfim, texto escuro) ---- */
+  /* ---- estado: rolou (barra creme, texto rust) ---- */
   .nav.is-solid {
-    background: color-mix(in oklab, var(--ivory) 84%, transparent);
-    -webkit-backdrop-filter: blur(14px) saturate(1.3);
-    backdrop-filter: blur(14px) saturate(1.3);
-    border-bottom-color: var(--ivory-line);
-    box-shadow: 0 10px 30px oklch(0.2 0.03 40 / 0.07);
-    color: var(--ink);
+    background: color-mix(in oklab, var(--cream) 86%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom-color: var(--cream-line);
+    box-shadow: 0 10px 30px oklch(0.3 0.04 50 / 0.08);
+    color: var(--accent-ink);
   }
-  .nav.is-solid .brand__role {
-    opacity: 0.7;
+  .nav.is-solid .nav__scrim {
+    opacity: 0;
+  }
+  .nav.is-solid .brand__name {
+    color: var(--ink-soft);
   }
 
   /* ---- menu mobile ---- */
   .menu {
     position: fixed;
-    inset: 4.4rem 0 auto 0;
-    background: color-mix(in oklab, var(--ivory) 97%, transparent);
+    inset: 4.6rem 0 auto 0;
+    background: color-mix(in oklab, var(--cream) 97%, transparent);
     -webkit-backdrop-filter: blur(18px);
     backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--ivory-line);
+    border-bottom: 1px solid var(--cream-line);
     color: var(--ink);
     padding: var(--space-md) var(--gutter) var(--space-lg);
     display: grid;
@@ -181,15 +206,14 @@ import { site, whatsappUrl, navLinks } from '../data/site';
   }
   .menu__links a {
     font-family: var(--font-display);
-    font-size: 1.6rem;
+    font-size: 1.9rem;
     padding: 0.6rem 0;
-    border-bottom: 1px solid var(--ivory-line);
+    border-bottom: 1px solid var(--cream-line);
     color: var(--ink-soft);
   }
   .menu__cta {
     width: 100%;
     --pad-y: 0.9rem;
-    font-size: 1rem;
   }
   .menu__meta {
     font-family: var(--font-sans);

@@ -43,8 +43,8 @@ const ano = new Date().getFullYear();
 
 <style>
   .rodape {
-    background: var(--espresso);
-    color: var(--on-wine-muted);
+    background: var(--olive-deep);
+    color: var(--on-olive-muted);
     padding-block: clamp(3.5rem, 7vw, 5.5rem) 2rem;
   }
   .rodape__inner {
@@ -69,9 +69,9 @@ const ano = new Date().getFullYear();
     margin-top: 1.25rem;
     max-width: 28ch;
     font-family: var(--font-display);
-    font-size: 1.2rem;
+    font-size: 1.35rem;
     line-height: 1.4;
-    color: var(--on-wine-soft);
+    color: var(--on-color-soft);
   }
 
   .rodape__titulo {
@@ -80,7 +80,7 @@ const ano = new Date().getFullYear();
     font-weight: 600;
     letter-spacing: 0.16em;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--accent-on-color);
     margin-bottom: 1.1rem;
   }
   .rodape__nav ul,
@@ -92,31 +92,31 @@ const ano = new Date().getFullYear();
   }
   .rodape__nav a,
   .rodape__contato a {
-    color: var(--on-wine-muted);
+    color: var(--on-olive-muted);
     transition: color var(--dur-1) var(--ease-out-quart);
     border-bottom: 1px solid transparent;
   }
   .rodape__nav a:hover,
   .rodape__contato a:hover {
-    color: var(--gold);
-    border-bottom-color: color-mix(in oklab, var(--gold) 60%, transparent);
+    color: var(--accent);
+    border-bottom-color: color-mix(in oklab, var(--accent) 60%, transparent);
   }
   .rodape__local {
-    color: var(--on-wine-muted);
+    color: var(--on-olive-muted);
     opacity: 0.7;
   }
 
   .rodape__base {
     margin-top: clamp(2.5rem, 5vw, 4rem);
     padding-top: 1.5rem;
-    border-top: 1px solid color-mix(in oklab, var(--gold) 18%, transparent);
+    border-top: 1px solid var(--olive-line);
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.75rem 1.5rem;
     font-family: var(--font-sans);
     font-size: 0.8rem;
-    color: var(--on-wine-muted);
+    color: var(--on-olive-muted);
   }
   .rodape__aviso {
     max-width: 46ch;

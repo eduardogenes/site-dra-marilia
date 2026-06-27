@@ -40,55 +40,39 @@ const temas = [
 ---
 
 <section class="territorio section" id="cuidado">
-  <div class="territorio__atmos" aria-hidden="true"></div>
   <div class="container territorio__grid">
     <header class="territorio__head">
-      <h2 data-reveal>O que eu<br /> acompanho</h2>
+      <p class="territorio__eyebrow" data-reveal="fade">Território de cuidado</p>
+      <h2 class="colossal" data-reveal>
+        O que eu <span class="echo echo--i">acompanho</span>
+      </h2>
       <p class="territorio__lead" data-reveal="fade">
         Um território de cuidado, não uma lista de serviços. Tudo conversa entre
         si — porque no corpo nada acontece isolado.
       </p>
-      <span class="territorio__count" aria-hidden="true">
-        <span class="num">06</span> frentes
-      </span>
     </header>
 
-    <dl class="indice">
+    <ol class="indice">
       {
         temas.map((t, i) => (
-          <div class="tema" data-reveal="right" style={`--reveal-delay:${i * 70}ms`}>
-            <dt class="tema__termo">
-              <span class="tema__tick" aria-hidden="true" />
-              {t.termo}
-            </dt>
-            <dd class="tema__corpo">
+          <li class="tema" data-reveal="right" style={`--reveal-delay:${i * 70}ms`}>
+            <span class="tema__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <div class="tema__body">
+              <h3 class="tema__termo">{t.termo}</h3>
               <span class="tema__micro">{t.micro}</span>
               <p class="tema__texto">{t.texto}</p>
-            </dd>
-          </div>
+            </div>
+          </li>
         ))
       }
-    </dl>
+    </ol>
   </div>
 </section>
 
 <style>
   .territorio {
-    position: relative;
-    background: var(--ivory-2);
+    background: var(--cream);
     color: var(--ink);
-    overflow: hidden;
-    isolation: isolate;
-  }
-  .territorio__atmos {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(
-      50% 45% at 92% 2%,
-      oklch(0.8 0.115 84 / 0.1),
-      transparent 70%
-    );
   }
 
   .territorio__grid {
@@ -97,7 +81,7 @@ const temas = [
   }
   @media (min-width: 60rem) {
     .territorio__grid {
-      grid-template-columns: 0.62fr 1fr;
+      grid-template-columns: 0.66fr 1fr;
       align-items: start;
     }
     .territorio__head {
@@ -106,30 +90,27 @@ const temas = [
     }
   }
 
-  .territorio__head h2 {
-    color: var(--ink);
-  }
-  .territorio__lead {
-    margin-top: var(--space-md);
-    max-width: 30ch;
-    font-size: var(--fs-lead);
-    line-height: 1.5;
-    color: var(--muted);
-  }
-  .territorio__count {
-    display: inline-block;
-    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  .territorio__eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--gold-ink);
+    color: var(--accent-ink);
+    margin-bottom: clamp(1rem, 2.5vw, 1.6rem);
   }
-  .territorio__count .num {
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    margin-right: 0.3rem;
+  .territorio .colossal {
+    --colossal-ink: var(--ink-soft);
+    --echo: var(--echo-on-cream);
+    font-size: clamp(2.8rem, 1.4rem + 6vw, 6rem);
+  }
+  .territorio__lead {
+    margin-top: var(--space-md);
+    max-width: 32ch;
+    font-family: var(--font-sans);
+    font-size: var(--fs-lead);
+    line-height: 1.5;
+    color: var(--muted);
   }
 
   .indice {
@@ -137,33 +118,30 @@ const temas = [
   }
   .tema {
     display: grid;
-    gap: 0.5rem 0;
-    padding-block: clamp(1.5rem, 3vw, 2.3rem);
-    border-top: 1px solid var(--ivory-line);
+    grid-template-columns: auto 1fr;
+    gap: clamp(1rem, 3vw, 2rem);
+    padding-block: clamp(1.5rem, 3vw, 2.4rem);
+    border-top: 1px solid var(--cream-line);
     transition: transform var(--dur-2) var(--ease-out-expo);
   }
   .tema:last-child {
-    border-bottom: 1px solid var(--ivory-line);
+    border-bottom: 1px solid var(--cream-line);
+  }
+  .tema__num {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--terracotta);
+    font-feature-settings: 'tnum';
   }
 
   .tema__termo {
-    position: relative;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
     font-family: var(--font-display);
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
     font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--ink-soft);
-  }
-  .tema__tick {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--gold-deep);
-    flex: none;
-    transition: transform var(--dur-2) var(--ease-out-expo);
   }
   .tema__micro {
     display: block;
@@ -172,26 +150,22 @@ const temas = [
     font-weight: 600;
     letter-spacing: 0.13em;
     text-transform: uppercase;
-    color: var(--gold-ink);
-    margin-bottom: 0.5rem;
+    color: var(--accent-ink);
+    margin-top: 0.45rem;
   }
   .tema__texto {
-    margin: 0;
+    margin-top: 0.7rem;
     max-width: 54ch;
+    font-family: var(--font-sans);
     color: var(--muted);
   }
 
-  @media (min-width: 44rem) {
-    .tema {
-      grid-template-columns: minmax(13rem, 0.8fr) 1.5fr;
-      gap: 0 clamp(1.5rem, 4vw, 3rem);
-      align-items: baseline;
-    }
+  @media (min-width: 48rem) {
     .tema:hover {
       transform: translateX(0.6rem);
     }
-    .tema:hover .tema__tick {
-      transform: scale(1.5);
+    .tema:hover .tema__num {
+      color: var(--accent);
     }
   }
 </style>

@@ -46,8 +46,9 @@ estou em boas mãos". Calor humano sem perder a estatura clínica.
 ## Anti-references
 
 - **O "look de IA"**: gradientes decorativos, glassmorphism, grades de cards
-  idênticos, eyebrow minúsculo em maiúsculas sobre cada seção, número 01/02/03
-  como enfeite.
+  idênticos e ícones de serviço genéricos. (Rótulos em maiúsculas e numerais
+  ornamentais são usados DE PROPÓSITO na direção visual terrosa — ver "Direção
+  visual" abaixo; o que se evita é o enfeite mecânico e sem intenção.)
 - **Template de clínica pronta**: hero com médica de jaleco sorrindo + ícones de
   serviços + "agende sua consulta" piscando.
 - **A fórmula manjada**: hero bonito → cards de benefícios → sobre → FAQ. Se a
@@ -57,6 +58,27 @@ estou em boas mãos". Calor humano sem perder a estatura clínica.
 - **Estética clínica genérica azul-e-branco** — e também o já-saturado look
   "longevidade mint + grotesk gigante"; não copiar nenhum de fábrica.
 - **Qualquer rótulo de especialista não comprovado** (ver Design Principles).
+
+## Direção visual (atualizada 2026-06-26)
+
+A identidade é um sistema editorial **terroso**. Esta seção — junto de `src/styles/tokens.css` —
+é a fonte de verdade visual. **Substitui qualquer descrição anterior de "Bordô & Ouro".**
+
+- **Paleta:** creme (base) + **terracota** e **oliva** como blocos full-bleed + **coral** como
+  acento/voz. Tinta quase-preta sobre creme; creme sobre os blocos coloridos. Cor em OKLCH.
+- **Tipografia:** **Cormorant** (serifada — display/títulos) + **Overpass** (sans — corpo e
+  rótulos). Sem terceira família.
+- **Cinema de scroll:** seções full-bleed que TROCAM de cor ao rolar (creme → terracota →
+  creme → oliva → creme → terracota → oliva-profunda no rodapé). É o golpe principal.
+- **Tipografia colossal:** títulos que preenchem a viewport, quebrados de forma assimétrica,
+  reto + itálico inline, com um "eco" translúcido (a continuação da frase em cor rebaixada).
+- **Motivos:** selos e setas circulares; hero fotográfico full-bleed que desfoca no scroll;
+  fotinhas emolduradas cruzando a troca de cor; assinatura desenhada à caneta (na seção Sobre).
+- **Rótulos em maiúsculas (Overpass) e numerais grandes (Cormorant) são INTENCIONAIS** nesta
+  linguagem — não os confunda com o "enfeite de IA" das anti-references.
+
+Tudo o mais deste documento continua valendo (voz da marca, trava ética do título, mescla
+não-funil, confiança que respira, acessibilidade WCAG AA).
 
 ## Design Principles
 

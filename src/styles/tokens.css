@@ -1,68 +1,70 @@
 /* ============================================================
-   BORDÔ & OURO — sistema de design da Dra. Marília Façanha
-   Maximalismo refinado com gravidade médica. Oxblood domina as
-   superfícies (~60%), ouro/latão é a voz do acento, marfim é o
-   alívio. Cor em OKLCH. Tipografia expressiva: Bodoni (display) +
-   Spectral (leitura) + Hanken (medida clínica).
+   TERROSO — sistema de design da Dra. Marília Façanha
+   Cinema editorial: superfícies full-bleed que trocam de cor ao
+   rolar (creme → terracota → oliva), tipografia serifada colossal
+   (Cormorant) com eco translúcido, corpo em Overpass.
+   Cor em OKLCH. Coral é a voz do acento.
    ============================================================ */
 
 :root {
-  /* ---- Superfícies: vinho (dominante) ---- */
-  --wine: oklch(0.345 0.105 22);          /* oxblood — detalhe: CTAs, ênfases */
-  --wine-deep: oklch(0.262 0.086 23);     /* hover do CTA, base da placa de foto */
-  --wine-deeper: oklch(0.188 0.062 24);   /* texto sobre fundo ouro, ::selection */
+  /* ---- Superfícies (a rotação de cor das seções) ---- */
+  --cream: oklch(0.962 0.008 78);          /* #f5f2f0 — base creme de toda a página */
+  --cream-2: oklch(0.945 0.012 76);        /* ritmo sutil entre blocos claros */
+  --cream-line: oklch(0.872 0.018 72);     /* fios/divisórias sobre creme */
 
-  /* ---- Superfícies: marfim (alívio) ---- */
-  --ivory: oklch(0.962 0.014 84);         /* bg claro quente — BASE de toda a página */
-  --ivory-2: oklch(0.938 0.017 82);       /* painel marfim — ritmo sutil entre seções */
-  --ivory-line: oklch(0.860 0.028 78);
-  --espresso: oklch(0.205 0.030 38);      /* âncora escura quente do rodapé (não-bordô) */
+  --terracotta: oklch(0.585 0.105 52);     /* #b36a32 — bloco quente */
+  --terracotta-deep: oklch(0.505 0.098 50);/* eco/hover do terracota */
+  --terracotta-line: oklch(0.70 0.07 55);  /* divisórias sobre terracota */
 
-  /* ---- Tinta (sobre marfim) ---- */
-  --ink: oklch(0.255 0.050 30);           /* corpo (~9:1 sobre marfim) */
-  --ink-soft: oklch(0.330 0.052 28);      /* títulos */
-  --muted: oklch(0.455 0.042 32);         /* secundário (≥4.5:1) */
+  --olive: oklch(0.455 0.052 122);         /* #56613c — bloco calmo */
+  --olive-deep: oklch(0.382 0.046 124);    /* #4c5732 — footer / eco da oliva */
+  --olive-line: oklch(0.56 0.045 120);     /* divisórias sobre oliva */
 
-  /* ---- Texto sobre vinho ---- */
-  --on-wine: oklch(0.952 0.016 84);       /* marfim sobre vinho */
-  --on-wine-soft: oklch(0.882 0.022 80);
-  --on-wine-muted: oklch(0.745 0.034 68); /* ≥4.5 sobre vinho */
+  /* ---- Tinta (sobre creme) ---- */
+  --ink: oklch(0.245 0.018 64);            /* corpo sobre creme (~12:1) */
+  --ink-soft: oklch(0.315 0.026 58);       /* títulos sobre creme */
+  --muted: oklch(0.470 0.030 60);          /* secundário sobre creme (≥4.5:1) */
 
-  /* ---- Ouro (acento — a voz) ---- */
-  --gold: oklch(0.800 0.118 84);          /* brilha sobre escuro */
-  --gold-bright: oklch(0.872 0.120 88);
-  --gold-deep: oklch(0.550 0.110 64);     /* grafismos/numerais grandes sobre marfim (≥3:1) */
-  --gold-ink: oklch(0.435 0.088 56);      /* texto pequeno sobre marfim (≥4.5:1) */
-  /* folha de ouro (gradiente — só ornamento, nunca em texto) */
-  --gold-foil: linear-gradient(
-    100deg,
-    oklch(0.62 0.10 62) 0%,
-    oklch(0.86 0.12 88) 38%,
-    oklch(0.72 0.12 74) 62%,
-    oklch(0.90 0.10 92) 100%
-  );
+  /* ---- Texto sobre superfícies coloridas ---- */
+  --on-color: oklch(0.962 0.010 78);       /* creme sobre terracota/oliva */
+  --on-color-soft: oklch(0.905 0.014 76);
+  --on-terracotta-muted: oklch(0.845 0.022 74); /* ≥4.5:1 sobre terracota */
+  --on-olive-muted: oklch(0.815 0.026 96);      /* ≥4.5:1 sobre oliva */
+
+  /* ---- Acento (coral — a voz) ---- */
+  --accent: oklch(0.760 0.130 40);         /* #ff8562 — CTAs, foco, hover (grande/decorativo) */
+  --accent-bright: oklch(0.815 0.115 44);
+  --accent-ink: oklch(0.520 0.110 48);     /* rust escuro p/ TEXTO pequeno sobre creme (≥4.5:1) */
+  --accent-on-color: oklch(0.815 0.120 46);/* coral que brilha sobre terracota/oliva */
+
+  /* eco translúcido das headlines colossais (mesma cor, baixa opacidade) */
+  --echo-on-cream: oklch(0.585 0.105 52 / 0.16);
+  --echo-on-terracotta: oklch(0.30 0.06 48 / 0.30);
+  --echo-on-olive: oklch(0.30 0.05 122 / 0.34);
 
   /* ---- Tipografia ---- */
-  --font-display: 'Bodoni Moda Variable', 'Bodoni Moda', 'Didot', Georgia, serif;
-  --font-serif: 'Spectral', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Hanken Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Cormorant', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-serif: 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Overpass Variable', 'Overpass', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
-  /* escala expressiva — saltos dramáticos. Teto de heading display ≤ 6rem. */
+  /* escala expressiva — Cormorant pede tamanhos generosos */
   --fs-xs: clamp(0.78rem, 0.755rem + 0.12vw, 0.86rem);
   --fs-sm: clamp(0.9rem, 0.87rem + 0.16vw, 1rem);
-  --fs-base: clamp(1.06rem, 1.02rem + 0.22vw, 1.2rem);
-  --fs-lead: clamp(1.25rem, 1.12rem + 0.6vw, 1.6rem);
-  --fs-h3: clamp(1.5rem, 1.25rem + 1.1vw, 2.1rem);
-  --fs-h2: clamp(2.1rem, 1.5rem + 2.8vw, 3.6rem);
-  --fs-h1: clamp(2.6rem, 1.8rem + 3.7vw, 4.6rem);
-  --fs-display: clamp(3rem, 1.5rem + 6.6vw, 6rem);
-  --fs-numeral: clamp(3.5rem, 2rem + 7vw, 7.5rem);  /* numeral ornamental */
+  --fs-base: clamp(1.04rem, 1rem + 0.22vw, 1.18rem);
+  --fs-lead: clamp(1.3rem, 1.16rem + 0.66vw, 1.7rem);
+  --fs-h3: clamp(1.7rem, 1.35rem + 1.4vw, 2.6rem);
+  --fs-h2: clamp(2.6rem, 1.7rem + 3.6vw, 5rem);
+  --fs-h1: clamp(3rem, 1.9rem + 4.6vw, 6rem);
+  --fs-display: clamp(3.4rem, 1.6rem + 7.6vw, 8rem);
+  --fs-colossal: clamp(3.2rem, 0.6rem + 12vw, 11.5rem);  /* tipografia que preenche a viewport */
+  --fs-numeral: clamp(3.5rem, 2rem + 7vw, 8rem);
 
-  --lh-tight: 0.98;
-  --lh-snug: 1.08;
+  --lh-colossal: 0.9;
+  --lh-tight: 0.96;
+  --lh-snug: 1.06;
   --lh-body: 1.62;
-  --measure: 62ch;
-  --measure-narrow: 50ch;
+  --measure: 60ch;
+  --measure-narrow: 46ch;
 
   /* ---- Espaço ---- */
   --space-3xs: 0.25rem;
@@ -74,10 +76,10 @@
   --space-xl: 3.5rem;
   --space-2xl: clamp(4rem, 7vw, 7rem);
   --space-3xl: clamp(6rem, 12vw, 11rem);
-  --section-y: clamp(5rem, 10vw, 10rem);
+  --section-y: clamp(5.5rem, 11vw, 11rem);
 
   /* ---- Layout ---- */
-  --container: 78rem;
+  --container: 80rem;
   --container-text: 46rem;
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
 
@@ -85,17 +87,17 @@
   --radius-xs: 2px;
   --radius-sm: 4px;
   --radius-md: 10px;
-  --radius-lg: 18px;
+  --radius-lg: 16px;
   --radius-pill: 999px;
 
   /* ---- Profundidade / textura ---- */
   /* grão de filme (turbulência SVG) — camada de riqueza */
   --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --shadow-1: 0 1px 2px oklch(0.18 0.06 24 / 0.16),
-              0 2px 8px oklch(0.18 0.06 24 / 0.12);
-  --shadow-2: 0 8px 24px oklch(0.16 0.06 24 / 0.22),
-              0 24px 60px oklch(0.14 0.05 24 / 0.28);
+  --shadow-1: 0 1px 2px oklch(0.30 0.06 48 / 0.14),
+              0 2px 8px oklch(0.30 0.06 48 / 0.12);
+  --shadow-2: 0 8px 24px oklch(0.28 0.06 48 / 0.20),
+              0 24px 60px oklch(0.24 0.05 48 / 0.26);
 
   /* ---- Z-index semântico ---- */
   --z-base: 1;
@@ -107,13 +109,14 @@
   --z-toast: 1400;
   --z-tooltip: 1500;
 
-  /* ---- Movimento ---- */
+  /* ---- Movimento (ritmo editorial: 0.3–0.85s, eases suaves) ---- */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.19, 1, 0.22, 1);
   --dur-1: 180ms;
   --dur-2: 340ms;
   --dur-3: 600ms;
-  --dur-4: 1000ms;
-  --dur-5: 1500ms;
+  --dur-4: 850ms;
+  --dur-5: 1300ms;
 }

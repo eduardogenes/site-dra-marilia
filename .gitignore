@@ -16,3 +16,7 @@ npm-debug.log*
 # SO / editor
 .DS_Store
 .vscode/
+
+# Ferramenta interna de design — não versionar
+design-systems/
+*.skill

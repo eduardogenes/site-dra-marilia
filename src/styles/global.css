@@ -1,5 +1,7 @@
 /* ============================================================
-   Base global — reset, tipografia expressiva, textura, botões, motion
+   Base global — reset, tipografia editorial (Cormorant + Overpass),
+   superfícies coloridas, motivos (colossal/eco, selo e seta circular),
+   textura, botões, motion. Cinema editorial full-bleed.
    ============================================================ */
 
 *,
@@ -34,9 +36,9 @@ html.lenis body {
 }
 
 body {
-  background-color: var(--ivory);
+  background-color: var(--cream);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: var(--fs-base);
   line-height: var(--lh-body);
   font-weight: 400;
@@ -56,7 +58,7 @@ body::after {
   pointer-events: none;
   background-image: var(--noise);
   background-size: 180px;
-  opacity: 0.05;
+  opacity: 0.045;
   mix-blend-mode: overlay;
 }
 
@@ -86,22 +88,24 @@ ol {
 }
 
 :focus-visible {
-  outline: 2px solid var(--wine);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: var(--radius-xs);
 }
 ::selection {
-  background: var(--gold);
-  color: var(--wine-deeper);
+  background: var(--accent);
+  color: var(--cream);
 }
 
 /* ---- Tipografia ---- */
 h1,
-h2 {
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   line-height: var(--lh-snug);
-  letter-spacing: -0.018em;
+  letter-spacing: -0.016em;
   color: var(--ink-soft);
   text-wrap: balance;
   font-optical-sizing: auto;
@@ -113,15 +117,8 @@ h1 {
 }
 h2 {
   font-size: var(--fs-h2);
-}
-h3,
-h4 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.01em;
-  color: var(--ink-soft);
-  text-wrap: balance;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
 }
 h3 {
   font-size: var(--fs-h3);
@@ -140,17 +137,18 @@ strong {
   font-family: var(--font-display);
 }
 .voice {
+  font-family: var(--font-display);
   font-style: italic;
 }
 
-/* rótulos clínicos — a grotesca faz a "medida" */
+/* rótulos clínicos — a grotesca (Overpass) faz a "medida" */
 .label {
   font-family: var(--font-sans);
   font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--gold-ink);
+  color: var(--accent-ink);
   font-feature-settings: 'tnum';
 }
 .meta {
@@ -164,12 +162,79 @@ strong {
   font-variant-numeric: tabular-nums;
 }
 
-/* fio de ouro — separador ornamental */
-.gold-rule {
+/* ============================================================
+   TIPOGRAFIA COLOSSAL — o título serifado que preenche a viewport,
+   com "eco" translúcido (a segunda parte da frase em cor rebaixada).
+   Cada superfície define --echo / --colossal-ink.
+   ============================================================ */
+.colossal {
+  font-family: var(--font-display);
+  font-size: var(--fs-colossal);
+  font-weight: 500;
+  line-height: var(--lh-colossal);
+  letter-spacing: -0.024em;
+  color: var(--colossal-ink, var(--ink));
+  text-wrap: balance;
+}
+.colossal em,
+.colossal .voice {
+  font-style: italic;
+}
+/* "eco": continuação da frase, translúcida e geralmente em itálico */
+.colossal .echo {
+  color: var(--echo, var(--echo-on-cream));
+}
+.colossal .echo--i {
+  font-style: italic;
+}
+
+/* ---- Selo circular (substitui os eyebrows) ---- */
+.badge-circ {
+  display: inline-grid;
+  place-items: center;
+  width: clamp(6.5rem, 11vw, 9.5rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 1rem;
+  text-align: center;
+  background: var(--badge-bg, color-mix(in oklab, var(--terracotta) 16%, var(--cream)));
+  color: var(--badge-ink, var(--accent-ink));
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+/* ---- Seta circular (dentro de CTAs e links "saiba mais") ---- */
+.arrow-circ {
+  display: inline-grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  flex: none;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--cream);
+  font-size: 0.9em;
+  line-height: 1;
+  transition:
+    transform var(--dur-2) var(--ease-soft),
+    background-color var(--dur-1) var(--ease-out-quart);
+}
+a:hover > .arrow-circ,
+button:hover > .arrow-circ {
+  transform: translateX(4px);
+  background: var(--accent-bright);
+}
+
+/* fio ornamental */
+.rule {
   height: 1px;
   border: 0;
-  background: var(--gold-foil);
-  opacity: 0.85;
+  background: currentColor;
+  opacity: 0.45;
 }
 
 /* ---- Layout helpers ---- */
@@ -187,6 +252,11 @@ strong {
 }
 .section {
   padding-block: var(--section-y);
+}
+/* bloco full-bleed colorido: a cor vai de borda a borda; o conteúdo respeita o container */
+.bleed {
+  position: relative;
+  isolation: isolate;
 }
 .visually-hidden {
   position: absolute;
@@ -206,8 +276,8 @@ strong {
   top: var(--space-sm);
   z-index: var(--z-tooltip);
   transform: translateY(-150%);
-  background: var(--gold);
-  color: var(--wine-deeper);
+  background: var(--accent);
+  color: var(--cream);
   padding: 0.6rem 1rem;
   border-radius: var(--radius-sm);
   font-family: var(--font-sans);
@@ -221,18 +291,19 @@ strong {
 
 /* ---- Botões / CTA ---- */
 .cta {
-  --pad-y: 0.8rem;
+  --pad-y: 0.85rem;
   --pad-x: 1.5rem;
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.7rem;
   padding: var(--pad-y) var(--pad-x);
   font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-size: 0.84rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   line-height: 1;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
@@ -252,17 +323,16 @@ strong {
   transform: translateY(0) scale(0.97);
   transition-duration: var(--dur-1);
 }
-/* sheen de luz que varre o botão no hover (material premium, recortado) */
+/* sheen de luz que varre o botão no hover */
 .cta--solid::after,
-.cta--gold::after,
-.cta--invert::after {
+.cta--coral::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(
     100deg,
     transparent 24%,
-    oklch(1 0 0 / 0.24) 50%,
+    oklch(1 0 0 / 0.22) 50%,
     transparent 76%
   );
   transform: translateX(-130%);
@@ -270,72 +340,79 @@ strong {
   pointer-events: none;
 }
 .cta--solid:hover::after,
-.cta--gold:hover::after,
-.cta--invert:hover::after {
+.cta--coral:hover::after {
   transform: translateX(130%);
 }
-/* ouro — ação primária (a voz da marca) */
-.cta--gold {
-  background: var(--gold);
-  color: var(--wine-deeper);
-  box-shadow: 0 8px 28px oklch(0.8 0.118 84 / 0.28);
+/* coral — ação primária (a voz da marca) */
+.cta--coral {
+  background: var(--accent);
+  color: var(--cream);
+  box-shadow: 0 8px 26px oklch(0.76 0.13 40 / 0.28);
 }
-.cta--gold:hover {
-  background: var(--gold-bright);
-  box-shadow: 0 14px 40px oklch(0.8 0.118 84 / 0.42);
+.cta--coral:hover {
+  background: var(--accent-bright);
+  box-shadow: 0 14px 38px oklch(0.76 0.13 40 / 0.4);
 }
-/* vinho sólido — sobre marfim */
+.cta--coral .arrow-circ {
+  background: var(--cream);
+  color: var(--accent);
+}
+.cta--coral:hover .arrow-circ {
+  background: var(--cream);
+}
+/* terracota sólido — sobre creme */
 .cta--solid {
-  background: var(--wine);
-  color: var(--on-wine);
+  background: var(--terracotta);
+  color: var(--on-color);
   box-shadow: var(--shadow-1);
 }
 .cta--solid:hover {
-  background: var(--wine-deep);
+  background: var(--terracotta-deep);
   box-shadow: var(--shadow-2);
-}
-/* marfim — sobre vinho (secundário) */
-.cta--invert {
-  background: var(--ivory);
-  color: var(--wine);
-}
-.cta--invert:hover {
-  background: #fff;
 }
 /* contornos */
 .cta--ghost {
-  border-color: color-mix(in oklab, currentColor 40%, transparent);
+  border-color: color-mix(in oklab, currentColor 38%, transparent);
   color: inherit;
 }
 .cta--ghost:hover {
-  background: color-mix(in oklab, currentColor 12%, transparent);
+  background: color-mix(in oklab, currentColor 10%, transparent);
 }
-.cta--gold-ghost {
-  border-color: color-mix(in oklab, var(--gold) 55%, transparent);
-  color: var(--gold);
+/* contorno coral — detalhe sobre creme */
+.cta--accent-ghost {
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+  color: var(--accent-ink);
 }
-.cta--gold-ghost:hover {
-  background: color-mix(in oklab, var(--gold) 14%, transparent);
-  border-color: var(--gold);
+.cta--accent-ghost:hover {
+  background: var(--accent);
+  color: var(--cream);
+  border-color: var(--accent);
 }
-/* contorno bordô — detalhe sobre marfim */
-.cta--wine-ghost {
-  border-color: color-mix(in oklab, var(--wine) 45%, transparent);
-  color: var(--wine);
+.cta--accent-ghost:hover .arrow-circ {
+  background: var(--cream);
+  color: var(--accent);
 }
-.cta--wine-ghost:hover {
-  background: var(--wine);
-  color: var(--on-wine);
-  border-color: var(--wine);
+/* sobre superfície colorida (terracota/oliva): creme contornado */
+.cta--on-color {
+  border-color: color-mix(in oklab, var(--on-color) 45%, transparent);
+  color: var(--on-color);
+}
+.cta--on-color:hover {
+  background: var(--on-color);
+  color: var(--ink);
+  border-color: var(--on-color);
+}
+.cta--on-color:hover .arrow-circ {
+  background: var(--accent);
+  color: var(--cream);
 }
 
-/* ---- Tratamento das fotos: duotone quente vinho/ouro (placa de arquivo) ---- */
+/* ---- Tratamento das fotos: quente e natural (placa de arquivo) ---- */
 .portrait-plate {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  /* fundo claro: carregamento gracioso da imagem no tema marfim */
-  background: var(--ivory-2);
+  background: var(--cream-2);
 }
 .portrait-plate img {
   display: block;
@@ -343,53 +420,52 @@ strong {
   height: 100%;
   object-fit: cover;
   object-position: var(--plate-pos, 50% 22%);
-  /* folga p/ o parallax panorâmico não revelar bordas */
-  scale: 1.07;
-  filter: grayscale(var(--plate-gray, 0.32)) contrast(1.07) brightness(1.0)
-    saturate(0.95) sepia(0.1);
-  /* transiciona só scale/filter — o transform fica livre p/ o parallax */
+  scale: 1.06;
+  filter: grayscale(var(--plate-gray, 0.14)) contrast(1.04) brightness(1.0)
+    saturate(0.98) sepia(0.08);
   transition:
     scale var(--dur-4) var(--ease-out-expo),
     filter var(--dur-3) var(--ease-out-quart);
 }
 @media (hover: hover) {
   .portrait-plate:hover img {
-    scale: 1.13;
-    filter: grayscale(0.18) contrast(1.06) brightness(1.02) saturate(1) sepia(0.06);
+    scale: 1.11;
+    filter: grayscale(0.04) contrast(1.04) brightness(1.02) saturate(1.02) sepia(0.04);
   }
 }
-.portrait-plate::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: var(--plate-shadow, oklch(0.28 0.09 24));
-  mix-blend-mode: lighten;
-  opacity: var(--plate-shadow-o, 0.42);
-}
+/* leve calço quente p/ unificar as fotos com a paleta terrosa */
 .portrait-plate::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background: var(--plate-light, oklch(0.92 0.05 78));
-  mix-blend-mode: darken;
-  opacity: var(--plate-light-o, 0.34);
+  background: var(--plate-tint, oklch(0.585 0.105 52 / 0.1));
+  mix-blend-mode: multiply;
+  opacity: var(--plate-tint-o, 1);
+}
+
+/* ---- Foto de borda: cruza a troca de cor entre seções ---- */
+.edge-photo {
+  position: relative;
+  width: clamp(8rem, 18vw, 14rem);
+  aspect-ratio: 3 / 4;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  box-shadow: var(--shadow-2);
 }
 
 /* ---- Movimento: reveals (variados, não fade-rise uniforme) ---- */
 .reveal-ready [data-reveal] {
-  --rv-y: 26px;
+  --rv-y: 28px;
   --rv-x: 0px;
   opacity: 0;
   transform: translate(var(--rv-x), var(--rv-y));
-  filter: blur(5px);
+  filter: blur(6px);
   transition:
     opacity var(--dur-3) var(--ease-out-quart),
-    transform var(--dur-4) var(--ease-out-expo),
-    clip-path var(--dur-4) var(--ease-out-expo),
+    transform var(--dur-4) var(--ease-soft),
+    clip-path var(--dur-4) var(--ease-soft),
     filter var(--dur-3) var(--ease-out-quart);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -397,12 +473,15 @@ strong {
   --rv-y: 0px;
 }
 .reveal-ready [data-reveal='left'] {
-  --rv-x: -34px;
+  --rv-x: -36px;
   --rv-y: 0px;
 }
 .reveal-ready [data-reveal='right'] {
-  --rv-x: 34px;
+  --rv-x: 36px;
   --rv-y: 0px;
+}
+.reveal-ready [data-reveal='rise'] {
+  --rv-y: 56px;
 }
 .reveal-ready [data-reveal='mask'] {
   --rv-y: 0px;

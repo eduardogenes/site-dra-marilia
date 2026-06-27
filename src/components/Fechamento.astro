@@ -2,9 +2,8 @@
 import { site, whatsappUrl } from '../data/site';
 ---
 
-<section class="fim">
+<section class="fim bleed">
   <div class="fim__atmos" aria-hidden="true">
-    <div class="fim__glow" data-parallax="0.1"></div>
     <svg class="fim__engrave" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {
         Array.from({ length: 8 }).map((_, i) => (
@@ -16,16 +15,16 @@ import { site, whatsappUrl } from '../data/site';
 
   <div class="container fim__inner">
     <span class="fim__kicker" data-reveal="fade">O melhor momento é agora</span>
-    <h2 class="fim__title" data-reveal>
-      Vamos cuidar do<br /> seu <em class="voice">depois</em>.
+    <h2 class="fim__title colossal" data-reveal>
+      Vamos cuidar do<br /> seu <span class="echo echo--i">depois.</span>
     </h2>
     <p class="fim__sub measure" data-reveal="fade">
       Com método e sem pressa, construímos juntos os seus próximos anos de saúde.
     </p>
 
     <div class="fim__actions" data-reveal="fade">
-      <a class="cta cta--solid" href={whatsappUrl} target="_blank" rel="noopener">
-        Conversar no WhatsApp
+      <a class="cta cta--on-color" href={whatsappUrl} target="_blank" rel="noopener">
+        Conversar no WhatsApp <span class="arrow-circ" aria-hidden="true">→</span>
       </a>
     </div>
 
@@ -40,9 +39,9 @@ import { site, whatsappUrl } from '../data/site';
 <style>
   .fim {
     position: relative;
-    background: var(--ivory-2);
-    color: var(--ink);
-    padding-block: clamp(5.5rem, 12vw, 10rem);
+    background: var(--terracotta);
+    color: var(--on-color);
+    padding-block: clamp(6rem, 13vw, 11rem);
     overflow: hidden;
     isolation: isolate;
     text-align: center;
@@ -51,16 +50,7 @@ import { site, whatsappUrl } from '../data/site';
     position: absolute;
     inset: 0;
     z-index: -1;
-    color: var(--gold-deep);
-  }
-  .fim__glow {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(
-      55% 55% at 50% 6%,
-      oklch(0.8 0.115 84 / 0.12),
-      transparent 65%
-    );
+    color: var(--on-color);
   }
   .fim__engrave {
     position: absolute;
@@ -69,7 +59,7 @@ import { site, whatsappUrl } from '../data/site';
     width: min(56rem, 120vw);
     height: min(56rem, 120vw);
     transform: translate(-50%, -50%);
-    opacity: 0.1;
+    opacity: 0.08;
     animation: fim-rot 150s linear infinite;
   }
   @keyframes fim-rot {
@@ -91,32 +81,27 @@ import { site, whatsappUrl } from '../data/site';
     font-weight: 600;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--gold-ink);
-    margin-bottom: clamp(1.2rem, 2.5vw, 1.8rem);
+    color: var(--accent-on-color);
+    margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
   }
   .fim__title {
-    color: var(--ink);
-    font-weight: 500;
-    font-size: clamp(2.4rem, 1.4rem + 4.4vw, 4.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.022em;
+    --colossal-ink: var(--on-color);
+    --echo: var(--on-color-soft);
+    font-size: clamp(2.8rem, 1.5rem + 6.4vw, 7rem);
+    line-height: 0.98;
     max-width: 16ch;
   }
-  .fim__title em {
-    color: var(--wine);
+  .fim__title .echo {
+    font-style: italic;
   }
   .fim__sub {
     margin-top: var(--space-md);
+    font-family: var(--font-sans);
     font-size: var(--fs-lead);
-    color: var(--muted);
+    color: var(--on-terracotta-muted);
   }
   .fim__actions {
     margin-top: clamp(2rem, 4vw, 2.75rem);
-  }
-  .fim__actions .cta {
-    --pad-y: 0.95rem;
-    --pad-x: 1.7rem;
-    font-size: 1rem;
   }
 
   .fim__sig {
@@ -128,21 +113,21 @@ import { site, whatsappUrl } from '../data/site';
   .fim__rule {
     width: 2.6rem;
     height: 2px;
-    background: var(--gold-foil);
+    background: var(--accent);
     margin-bottom: 1rem;
   }
   .fim__assina {
     font-family: var(--font-display);
     font-style: italic;
     font-weight: 500;
-    font-size: 1.9rem;
-    color: var(--wine);
+    font-size: 2.1rem;
+    color: var(--on-color);
   }
   .fim__cargo {
     font-family: var(--font-sans);
     font-size: 0.78rem;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--on-terracotta-muted);
   }
 </style>
