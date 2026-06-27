@@ -22,7 +22,7 @@ const passos = [
     n: '04',
     titulo: 'Construir um plano que cabe em você',
     texto:
-      'Alimentação, movimento e sono ajustados ao que é possível na sua rotina — e revisados ao longo do tempo.',
+      'Alimentação, movimento e sono ajustados ao que é possível na sua rotina, e revisados ao longo do tempo.',
   },
 ];
 ---
@@ -39,7 +39,7 @@ const passos = [
       </h2>
       <p class="abordagem__lead measure" data-reveal="fade">
         Não trato sintomas isolados nem sigo a dieta da vez. Olho para o corpo
-        como um sistema — e para a pessoa que vive nele. O plano nasce dos seus
+        como um sistema, e para a pessoa que vive nele. O plano nasce dos seus
         dados e da sua rotina, não de um protocolo genérico.
       </p>
     </div>
@@ -47,7 +47,6 @@ const passos = [
 
   <div class="abordagem__pillars bleed">
     <div class="container">
-      <p class="abordagem__eyebrow" data-reveal="fade">Como eu conduzo o cuidado</p>
       <ol class="metodo">
         {
           passos.map((p, i) => (
@@ -107,18 +106,10 @@ const passos = [
 
   /* ---- bloco terracota full-bleed: o método ---- */
   .abordagem__pillars {
-    background: var(--terracotta);
+    /* terracota mais grave: garante creme ≥4.5:1 (AA) sobre o bloco */
+    background: var(--terracotta-deep);
     color: var(--on-color);
     padding-block: clamp(3.5rem, 8vw, 7rem) var(--section-y);
-  }
-  .abordagem__eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-on-color);
-    margin-bottom: clamp(1.5rem, 4vw, 2.75rem);
   }
 
   .metodo {
@@ -159,7 +150,7 @@ const passos = [
     margin-top: 0.5rem;
     max-width: 52ch;
     font-family: var(--font-sans);
-    color: var(--on-terracotta-muted);
+    color: var(--on-color-soft);
   }
 
   @media (min-width: 48rem) {

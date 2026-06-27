@@ -10,7 +10,7 @@ const temas = [
     termo: 'Composição corporal',
     micro: 'massa magra · gordura visceral',
     texto:
-      'Peso é só uma parte da história. O que importa é quanto é músculo, quanto é gordura — e onde ela está.',
+      'Peso é só uma parte da história. O que importa é quanto é músculo, quanto é gordura, e onde ela está.',
   },
   {
     termo: 'Sono e energia',
@@ -28,7 +28,7 @@ const temas = [
     termo: 'Exames e prevenção',
     micro: 'rastreio · acompanhamento',
     texto:
-      'Enxergar cedo o que importa. Prevenir é mais barato — e bem mais gentil — do que remediar lá na frente.',
+      'Enxergar cedo o que importa. Prevenir é mais barato, e bem mais gentil, do que remediar lá na frente.',
   },
   {
     termo: 'Longevidade',
@@ -42,14 +42,13 @@ const temas = [
 <section class="territorio section" id="cuidado">
   <div class="container territorio__grid">
     <header class="territorio__head">
-      <p class="territorio__eyebrow" data-reveal="fade">Território de cuidado</p>
       <h2 class="colossal" data-reveal>
         <span class="cl">O que eu</span>
         <span class="cl echo echo--i">acomp<i>a</i>nho</span>
       </h2>
       <p class="territorio__lead" data-reveal="fade">
         Um território de cuidado, não uma lista de serviços. Tudo conversa entre
-        si — porque no corpo nada acontece isolado.
+        si, porque no corpo nada acontece isolado.
       </p>
     </header>
 
@@ -57,7 +56,6 @@ const temas = [
       {
         temas.map((t, i) => (
           <li class="tema" data-reveal="right" style={`--reveal-delay:${i * 70}ms`}>
-            <span class="tema__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div class="tema__body">
               <h3 class="tema__termo">{t.termo}</h3>
               <span class="tema__micro">{t.micro}</span>
@@ -91,15 +89,6 @@ const temas = [
     }
   }
 
-  .territorio__eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.76rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--accent-ink);
-    margin-bottom: clamp(1rem, 2.5vw, 1.6rem);
-  }
   .territorio .colossal {
     --colossal-ink: var(--ink-soft);
     --echo: var(--echo-on-cream);
@@ -118,9 +107,6 @@ const temas = [
     margin: 0;
   }
   .tema {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: clamp(1rem, 3vw, 2rem);
     padding-block: clamp(1.5rem, 3vw, 2.4rem);
     border-top: 1px solid var(--cream-line);
     transition: transform var(--dur-2) var(--ease-out-expo);
@@ -128,15 +114,6 @@ const temas = [
   .tema:last-child {
     border-bottom: 1px solid var(--cream-line);
   }
-  .tema__num {
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
-    font-weight: 500;
-    line-height: 1;
-    color: var(--terracotta);
-    font-feature-settings: 'tnum';
-  }
-
   .tema__termo {
     font-family: var(--font-display);
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.5rem);
@@ -165,8 +142,8 @@ const temas = [
     .tema:hover {
       transform: translateX(0.6rem);
     }
-    .tema:hover .tema__num {
-      color: var(--accent);
+    .tema:hover .tema__termo {
+      color: var(--terracotta);
     }
   }
 </style>
