@@ -33,9 +33,9 @@ const passos = [
 
     <div class="abordagem__heading">
       <h2 class="colossal" data-reveal>
-        <span class="solid">Antes de tratar,</span>
-        <span class="solid">eu <em>entendo</em></span>
-        <span class="echo echo--i">você por inteiro.</span>
+        <span class="cl solid">Antes de tratar,</span>
+        <span class="cl solid cl--in1">eu <em>ent<i>e</i>ndo</em></span>
+        <span class="cl echo echo--i cl--end">você por int<i>e</i>iro.</span>
       </h2>
       <p class="abordagem__lead measure" data-reveal="fade">
         Não trato sintomas isolados nem sigo a dieta da vez. Olho para o corpo
@@ -93,17 +93,10 @@ const passos = [
   .abordagem .colossal {
     --colossal-ink: var(--ink-soft);
     --echo: var(--echo-on-cream);
-    display: flex;
-    flex-direction: column;
-    gap: 0.02em;
     font-size: clamp(2.8rem, 1rem + 8vw, 7.5rem);
   }
   .abordagem .colossal em {
     color: var(--terracotta);
-  }
-  .abordagem .echo {
-    align-self: flex-end;
-    text-align: right;
   }
   .abordagem__lead {
     font-family: var(--font-sans);

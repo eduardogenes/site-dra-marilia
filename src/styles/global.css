@@ -188,6 +188,42 @@ strong {
   font-style: italic;
 }
 
+/* ---- O "jogo de palavras": deslocamento por linha (escada/zigue-zague) ----
+   Cada linha é uma .cl (bloco). Os modificadores empurram o início em x; os
+   recuos encolhem no mobile (mín. pequeno) p/ nunca estourar a largura. */
+.colossal .cl {
+  display: block;
+}
+.colossal .cl--in1 {
+  padding-inline-start: clamp(0.75rem, 7vw, 7rem);
+}
+.colossal .cl--in2 {
+  padding-inline-start: clamp(1.5rem, 14vw, 14rem);
+}
+.colossal .cl--end {
+  text-align: right;
+}
+.colossal .cl--center {
+  text-align: center;
+}
+/* letra solta em itálico (detalhe caligráfico "manuscrito"): usar <i> na palavra.
+   <i> não insere espaço — o leitor de tela lê a palavra inteira normalmente. */
+.colossal i {
+  font-style: italic;
+}
+
+/* rótulo minúsculo aninhado no vão do título colossal */
+.colossal__meta {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: clamp(0.66rem, 0.6rem + 0.3vw, 0.78rem);
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--meta-ink, var(--accent-ink));
+}
+
 /* ---- Selo circular (substitui os eyebrows) ---- */
 .badge-circ {
   display: inline-grid;
