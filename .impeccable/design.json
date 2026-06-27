@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-06-27T00:00:00.000Z",
+  "title": "Design System: Dra. Marília Façanha",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Coral / Voz",
+        "canonical": "oklch(0.760 0.130 40)",
+        "tonalRamp": ["oklch(0.20 0.07 40)", "oklch(0.32 0.10 42)", "oklch(0.44 0.12 44)", "oklch(0.55 0.13 42)", "oklch(0.66 0.13 41)", "oklch(0.76 0.13 40)", "oklch(0.83 0.11 42)", "oklch(0.92 0.06 44)"]
+      },
+      "terracotta": {
+        "role": "secondary",
+        "displayName": "Terracota",
+        "canonical": "oklch(0.585 0.105 52)",
+        "tonalRamp": ["oklch(0.22 0.05 50)", "oklch(0.33 0.07 50)", "oklch(0.43 0.09 51)", "oklch(0.51 0.10 50)", "oklch(0.585 0.105 52)", "oklch(0.67 0.09 53)", "oklch(0.80 0.06 55)", "oklch(0.92 0.03 58)"]
+      },
+      "olive": {
+        "role": "secondary",
+        "displayName": "Oliva",
+        "canonical": "oklch(0.455 0.052 122)",
+        "tonalRamp": ["oklch(0.20 0.03 124)", "oklch(0.28 0.04 124)", "oklch(0.382 0.046 124)", "oklch(0.455 0.052 122)", "oklch(0.55 0.05 121)", "oklch(0.67 0.045 120)", "oklch(0.80 0.035 118)", "oklch(0.92 0.02 116)"]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Creme",
+        "canonical": "oklch(0.962 0.008 78)",
+        "tonalRamp": ["oklch(0.30 0.02 70)", "oklch(0.45 0.02 72)", "oklch(0.60 0.015 74)", "oklch(0.74 0.012 76)", "oklch(0.84 0.01 77)", "oklch(0.90 0.01 78)", "oklch(0.945 0.012 76)", "oklch(0.962 0.008 78)"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(0.245 0.018 64)",
+        "tonalRamp": ["oklch(0.18 0.015 64)", "oklch(0.245 0.018 64)", "oklch(0.315 0.026 58)", "oklch(0.40 0.028 60)", "oklch(0.47 0.03 60)", "oklch(0.62 0.025 62)", "oklch(0.78 0.018 66)", "oklch(0.92 0.01 70)"]
+      }
+    },
+    "typographyMeta": {
+      "colossal": { "displayName": "Colossal", "purpose": "Título-assinatura que preenche a viewport — escada + eco. Um por seção." },
+      "display": { "displayName": "Display / Headline", "purpose": "h1 do hero e h2 de seção em Cormorant." },
+      "title": { "displayName": "Title", "purpose": "h3 — títulos de passo do método e de tema do território." },
+      "body": { "displayName": "Body", "purpose": "Corpo em Overpass, medida 60ch." },
+      "label": { "displayName": "Label", "purpose": "Rótulos clínicos em caixa-alta trackada." }
+    },
+    "shadows": [
+      { "name": "shadow-1", "value": "0 1px 2px oklch(0.30 0.06 48 / 0.14), 0 2px 8px oklch(0.30 0.06 48 / 0.12)", "purpose": "Elevação sutil — CTA terracota em repouso." },
+      { "name": "shadow-2", "value": "0 8px 24px oklch(0.28 0.06 48 / 0.20), 0 24px 60px oklch(0.24 0.05 48 / 0.26)", "purpose": "Elevação forte — placas fotográficas e menu mobile." },
+      { "name": "glow-coral", "value": "0 8px 26px oklch(0.76 0.13 40 / 0.28)", "purpose": "Exclusivo do CTA coral; o brilho é a voz." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Entradas e transforms expressivos." },
+      { "name": "ease-soft", "value": "cubic-bezier(0.19, 1, 0.22, 1)", "purpose": "Reveals e sublinhados suaves." },
+      { "name": "dur-2", "value": "340ms", "purpose": "Transições de estado padrão." },
+      { "name": "dur-4", "value": "850ms", "purpose": "Reveals e entradas-assinatura." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "48rem" },
+      { "name": "md", "value": "60rem" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão Coral (primário)",
+      "kind": "button",
+      "refersTo": "button-coral",
+      "description": "Ação primária — a voz da marca. Pílula coral com seta circular e sheen de luz no hover.",
+      "html": "<a class=\"ds-btn-coral\" href=\"#\">Conversar no WhatsApp <span class=\"ds-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-coral { position: relative; display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.5rem; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1; color: var(--cream); background: var(--accent); border: 1px solid transparent; border-radius: 999px; text-decoration: none; overflow: hidden; box-shadow: 0 8px 26px oklch(0.76 0.13 40 / 0.28); transition: background-color .18s cubic-bezier(.25,1,.5,1), transform .34s cubic-bezier(.16,1,.3,1), box-shadow .34s ease; } .ds-btn-coral:hover { background: var(--accent-bright); transform: translateY(-2px); box-shadow: 0 14px 38px oklch(0.76 0.13 40 / 0.4); } .ds-btn-coral:active { transform: translateY(0) scale(.97); } .ds-btn-coral .ds-arrow { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--cream); color: var(--accent); transition: transform .34s cubic-bezier(.19,1,.22,1); } .ds-btn-coral:hover .ds-arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Botão Terracota (sólido)",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "Ação secundária sobre creme — terracota sólido com elevação quente.",
+      "html": "<a class=\"ds-btn-solid\" href=\"#\">Como eu trabalho <span class=\"ds-arrow\" aria-hidden=\"true\">→</span></a>",
+      "css": ".ds-btn-solid { display: inline-flex; align-items: center; gap: 0.7rem; padding: 0.85rem 1.5rem; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; line-height: 1; color: var(--on-color); background: var(--terracotta); border: 1px solid transparent; border-radius: 999px; text-decoration: none; box-shadow: 0 1px 2px oklch(0.30 0.06 48 / 0.14), 0 2px 8px oklch(0.30 0.06 48 / 0.12); transition: background-color .18s cubic-bezier(.25,1,.5,1), transform .34s cubic-bezier(.16,1,.3,1), box-shadow .34s ease; } .ds-btn-solid:hover { background: var(--terracotta-deep); transform: translateY(-2px); box-shadow: 0 8px 24px oklch(0.28 0.06 48 / 0.20), 0 24px 60px oklch(0.24 0.05 48 / 0.26); } .ds-btn-solid .ds-arrow { display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--accent); color: var(--cream); transition: transform .34s cubic-bezier(.19,1,.22,1); } .ds-btn-solid:hover .ds-arrow { transform: translateX(4px); }"
+    },
+    {
+      "name": "Selo circular",
+      "kind": "chip",
+      "refersTo": "badge-circ",
+      "description": "Substitui o eyebrow tradicional: disco carimbado que marca a seção (ex.: Método).",
+      "html": "<span class=\"ds-badge\">Método</span>",
+      "css": ".ds-badge { display: inline-grid; place-items: center; width: clamp(6.5rem, 11vw, 9.5rem); aspect-ratio: 1; border-radius: 50%; padding: 1rem; text-align: center; background: color-mix(in oklab, var(--terracotta) 16%, var(--cream)); color: var(--accent-ink); font-family: var(--font-sans); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; line-height: 1.3; text-transform: uppercase; }"
+    },
+    {
+      "name": "Título colossal (assinatura)",
+      "kind": "custom",
+      "refersTo": "colossal",
+      "description": "O título-assinatura: serifado colossal, quebrado em escada, com letra solta em itálico e eco translúcido.",
+      "html": "<h2 class=\"ds-colossal\"><span class=\"ds-cl\">Antes de tratar,</span><span class=\"ds-cl ds-cl--in1\">eu <em>ent<i>e</i>ndo</em></span><span class=\"ds-cl ds-cl--end ds-echo\">você por int<i>e</i>iro.</span></h2>",
+      "css": ".ds-colossal { font-family: var(--font-display); font-size: clamp(2.8rem, 1rem + 8vw, 7.5rem); font-weight: 500; line-height: 0.9; letter-spacing: -0.024em; color: var(--ink-soft); text-wrap: balance; margin: 0; } .ds-colossal .ds-cl { display: block; } .ds-colossal .ds-cl--in1 { padding-inline-start: clamp(0.75rem, 7vw, 7rem); } .ds-colossal .ds-cl--end { text-align: right; } .ds-colossal em { font-style: italic; color: var(--terracotta); } .ds-colossal i { font-style: italic; } .ds-colossal .ds-echo { color: oklch(0.585 0.105 52 / 0.16); font-style: italic; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Atelier de Longevidade",
+    "overview": "Não é um site de clínica; é o atelier de uma médica que pensa. A matéria-prima é terra e luz: superfícies de creme, terracota e oliva pintadas de borda a borda, placas fotográficas tratadas como impressões de arquivo, selos e setas circulares carimbados à mão, e uma assinatura desenhada a caneta. O movimento é o golpe central: ao rolar, as seções trocam de cor (creme → terracota → oliva), como um filme editorial. A tipografia serifada colossal preenche a viewport, com eco translúcido e jogo de palavras. O coral é a única voz que se acende — raro, reservado a ação, foco e acento.",
+    "keyCharacteristics": [
+      "Cinema de scroll: seções full-bleed que trocam de cor (creme / terracota / oliva).",
+      "Tipografia serifada colossal com eco translúcido e jogo de palavras (escada + itálico solto).",
+      "Coral como voz única do acento; terra e creme carregam a superfície.",
+      "Materialidade de atelier: placas fotográficas de arquivo, grão de filme, selos e setas circulares, assinatura à caneta.",
+      "Cor em OKLCH; duas famílias tipográficas, sem terceira."
+    ],
+    "rules": [
+      { "name": "The Coral Voice Rule", "body": "O coral é voz, não tinta. Aparece em ≤10% de qualquer tela e só em ação/foco/acento. Áreas grandes pedem terra ou creme; texto pequeno sobre creme pede accent-ink, nunca o coral claro.", "section": "colors" },
+      { "name": "The Color Cinema Rule", "body": "A cor avança ao rolar. Cada seção é uma superfície inteira; a transição creme → terracota → oliva é o capítulo. Uma superfície, uma cor.", "section": "colors" },
+      { "name": "The Two Families Rule", "body": "Cormorant para display/títulos, Overpass para corpo/rótulos. Nunca uma terceira família.", "section": "typography" },
+      { "name": "The Colossal + Echo Rule", "body": "O título grande é um jogo de palavras: escada assimétrica, reto + itálico inline, eco translúcido. Um colossal por seção.", "section": "typography" },
+      { "name": "The Warm-Shadow Rule", "body": "Toda sombra é tingida na terra (hue ~48), nunca preta/cinza. A profundidade é quente.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do usar OKLCH para toda cor; estender src/styles/tokens.css antes de introduzir qualquer valor novo.",
+      "Do deixar uma seção = uma superfície de cor; conduzir a leitura pela troca creme → terracota → oliva.",
+      "Do reservar o coral para ação/foco/acento (≤10% da tela); texto pequeno sobre creme usa accent-ink.",
+      "Do parear só Cormorant (display) + Overpass (corpo/rótulos); um colossal por seção, com eco e jogo de palavras.",
+      "Do tingir sombras na terra (hue ~48); elevar apenas placas, CTAs e o menu.",
+      "Do manter os fluxos numerados (método 01–04, índice do território) como sequências ordenadas reais.",
+      "Do garantir WCAG AA: corpo ≥4.5:1, texto grande ≥3:1, foco visível, e alternativa prefers-reduced-motion para toda animação."
+    ],
+    "donts": [
+      "Don't cair no \"look de IA\": gradientes decorativos, glassmorphism, grades de cards idênticos, ícones de serviço genéricos.",
+      "Don't reproduzir o template de clínica: médica de jaleco sorrindo + \"agende sua consulta\" piscando, nem a fórmula manjada (hero → cards → sobre → FAQ).",
+      "Don't usar linguagem/visual marqueteiro: urgência, superlativos, \"transforme sua vida\".",
+      "Don't recorrer à estética azul-e-branco clínica nem ao look saturado \"longevidade mint + grotesk gigante\".",
+      "Don't rotular a Dra. como \"nutróloga\" / \"especialista em Nutrologia\" (TRAVA ÉTICA): a área pode ser citada; o título de especialista, jamais. Ela é médica.",
+      "Don't usar gradient text nem faixas laterais coloridas (border-left/right > 1px) como acento.",
+      "Don't introduzir cinza-claro decorativo para corpo/secundário; bumpar para tons que batem 4.5:1.",
+      "Don't usar glassmorphism como default decorativo; o vidro da nav/menu é uso pontual e proposital."
+    ]
+  }
+}

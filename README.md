@@ -1,13 +1,16 @@
 # Dra. Marília Façanha — Landing page
 
 Site institucional autoral da **Dra. Marília Façanha**, médica (CRM-CE 19.374).
-Direção visual **"Pátina"**: verde-pátina profundo (longevidade = beleza do
-tempo bem cuidado), tipografia editorial e composição que foge da fórmula de
-clínica. Estratégia, princípios e a trava ética estão em [`PRODUCT.md`](./PRODUCT.md).
+Direção visual **terrosa**: superfícies de creme, terracota e oliva pintadas de
+borda a borda que **trocam de cor ao rolar**, tipografia serifada colossal com
+jogo de palavras (escada + itálico solto) e coral como voz do acento — uma
+composição que foge da fórmula de clínica. Estratégia, princípios e a trava ética
+em [`PRODUCT.md`](./PRODUCT.md); o sistema de design (paleta, tipografia, componentes)
+em [`DESIGN.md`](./DESIGN.md).
 
 ## Stack
 - [Astro](https://astro.build) (saída estática, JS mínimo)
-- Tipos: **Spectral** (serifa) + **Hanken Grotesk** (grotesca), self-host via `@fontsource`
+- Tipos: **Cormorant** (serifa, display/títulos) + **Overpass** (grotesca, corpo/rótulos), self-host via `@fontsource`
 - Cor em **OKLCH** — tokens em [`src/styles/tokens.css`](./src/styles/tokens.css)
 
 ## Rodar
